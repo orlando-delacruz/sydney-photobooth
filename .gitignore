@@ -1,0 +1,31 @@
+# Generated local preview (never published)
+preview/
+
+# Local screenshot artifacts
+preview-*.png
+top-*.png
+top2-*.png
+full-*.png
+pk-*.png
+enq-*.png
+enq-anchor-*.png
+enq-prefill-*.png
+faq-*.png
+enquiry-*.png
+packages-*.png
+services-*.png
+gallery-*.png
+process-*.png
+zoom-*.png
+scripts/_*.cjs
+scripts/_*.mjs
+
+# Deployment artifacts and local secrets
+*.zip
+.env
+.env.*
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.log

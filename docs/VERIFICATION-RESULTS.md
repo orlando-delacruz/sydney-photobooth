@@ -1,0 +1,115 @@
+# Verification results
+
+**Run:** 29 November 2026 (whole-codebase review remediation + Warm Frame verification)  
+**Protected preview:** <http://127.0.0.1:4173/>  
+**Production build used for Lighthouse:** `http://127.0.0.1:4174/` (served from `site/`)  
+**Environment:** Windows 11 Home 10.0.26300, Node 24.19.0, Python 3.15.0, Chromium 153.0.8010.12
+via Playwright 1.63.0.
+
+## Summary
+
+| Suite | Result |
+| --- | --- |
+| Node catalogue / validation / date / preview / deployment / send seam | **60 passed, 0 failed** |
+| Auckland time-zone enquiry suite (`TZ=Pacific/Auckland`) | **24 passed, 0 failed** |
+| Browser checks (`scripts/verify.mjs`) against the protected preview | **54 passed, 0 failed** |
+| Lighthouse 13.6.0 on the production build | **Accessibility 100, Best Practices 100, SEO 100** |
+| Real EmailJS delivery | **Not tested** — settings and Sydney inbox missing |
+| Live HTTPS / domain | **Not tested successfully** — domain is parked, HTTPS timed out |
+
+Commands:
+
+```powershell
+node --test tests/*.test.js
+$env:TZ='Pacific/Auckland'; node --test tests/enquiry-core.test.js
+node scripts/verify.mjs
+```
+
+`node scripts/verify.mjs` uses `http://127.0.0.1:4173/` (the generated noindex preview) and a
+`preview.example` host mapped to loopback for the fail-closed check. Results:
+`docs/verification/browser-results.json`.
+
+## Verification matrix
+
+| Check | Expected result | Actual local result | Requirement |
+| --- | --- | --- | --- |
+| Public page and navigation | One public page at `/`; all section links, package actions and assets resolve | **Pass.** One production `index.html`; section links resolve; nine package actions resolve to `#enquiry`; local assets return 200. The generated `preview/` copy is noindex. | R1, R4 |
+| Catalogue audit | Four services and nine priced packages; every name, price, unit, duration and inclusion matches the source | **Pass.** Automated checks confirm four services, all nine rows and all distinct inclusion groups. Backdrops remains unpriced because no price was supplied. See [CONTENT-CHECKLIST.md](CONTENT-CHECKLIST.md). | R2 |
+| Branding and content audit | Sydney copy, approved photos, accurate captions, no older-brand or Melbourne leftovers | **Pass.** No “Melbourne”, “Shot and Prints”, phone, social, review or booking-policy text. Package setup/styling/pack-down wording applies only to booth and 360 groups. Photos, privacy and claims were approved on 29 November 2026 in [APPROVALS.md](APPROVALS.md). | R3 |
+| Layout | 320 px, phone, tablet, desktop and 200% text; no horizontal page scrolling | **Pass.** 320 × 740, 390 × 844, 768 × 1024 and 1440 × 1000 pass; 1024 px spot-checked. 200% text at 768 px passes. A simulated 304 px spam widget is contained at 320 px. The native mobile disclosure opens and closes without page overflow, including with JavaScript disabled. | R5 |
+| Keyboard and accessibility | Skip link, navigation, disclosures, package actions and form work by keyboard; focus and feedback visible; contrast and zoom checked | **Pass.** Skip link is first; focus rings visible; FAQ toggles with Enter; package action works with Enter; labels and heading order pass. Escape closes only the mobile disclosure, so desktop navigation and focus remain intact. Lighthouse Accessibility 100. | R5 |
+| Preview isolation | A regenerated preview cannot use live EmailJS settings | **Pass.** The builder writes a blank `emailjs-config.js`, and the controller forces preview mode from `data-preview`. A browser check copies fake live settings into the preview, submits, gets the simulated result and records zero provider requests. Preview commands bind to `127.0.0.1`. | R4, R5 |
+| Simulated form validation | Blank name, invalid email, missing spam token, invalid option values and invalid dates cause no send | **Pass.** Browser blocks blank name, invalid email, past dates, tampered values and service/package mismatches with request count 0. Node blocks missing reCAPTCHA tokens. Auckland DST and Sydney midnight cases pass. | R4 |
+| Public fail-closed state | A public host with incomplete EmailJS settings never simulates or accepts details | **Pass.** On `http://preview.example:4173/`, the preview note is hidden, all fields and the submit button are disabled, an unavailable status is shown, and `window.__sydneyEnquiry` is undefined. | R4, R5 |
+| Simulated send results | Success, rejection, network failure and timeout preserve entries; a double-click makes one in-flight request | **Pass.** Preview success clears the form and says it was simulated. Rejection, timeout and network failure keep every entry. Two `requestSubmit()` calls during a slow send produced one request. | R4, R5 |
+| Configured live send | A valid enquiry reaches EmailJS once and shows success only after acceptance | **Pass with stubs.** Production HTML plus fake live IDs, a mocked reCAPTCHA callback and an intercepted EmailJS endpoint produced exactly one request, the expected public IDs, the roving answer and the live success state. Real provider delivery is not tested. | R4 |
+| Deployment gate | A push cannot upload a build whose live enquiry form is disabled or missing public settings | **Pass.** `node scripts/check-live-config.mjs` exits 1 on the current blank config and 0 with a complete test config. The workflow runs it before `lftp`; a unit test checks the order. | R4, R6 |
+| Email template contract | The template specification carries every visible field | **Pass.** The documented payload, body and delivery checklist include `{{roving_photographer}}`. The live Sydney template must still be updated and tested. | R4 |
+| Metadata and images | Sydney title, description, heading and canonical; usable image dimensions and alt text; preview protected from search | **Pass.** Production title/description/canonical and sitemap are present; preview is `noindex, nofollow, noarchive` with disallow-all robots. OG image is 1200 × 630; the 43 gallery photos and hero/service images have dimensions/alt text and load. | R1, R3, R5 |
+| Live delivery and domain | HTTPS; one labelled test enquiry arrives in the Sydney inbox with expected details and reply address | **Blocked on setup.** Production is approved; the inbox is `photoboothsydneyhire@gmail.com`. Sydney EmailJS IDs and reCAPTCHA keys are still missing. The domain serves a Namecheap parking page over HTTP; HTTPS timed out. No real enquiry sent. | R6 |
+
+## Warm Frame design
+
+- The page uses the owner-approved warm editorial system: white patterned hero with a tilted
+  three-photo collage, four service cards, peach package band with nine cards, 43-photo masonry
+  gallery, process panel, FAQ accordion, orange enquiry panel and espresso footer.
+- Fraunces headings with italic orange accents sit beside Barlow body text. Body copy is 17 px
+  (16 px on the narrowest breakpoint); functional labels stay at 12 px or above.
+- Service and package cards lift on hover-capable devices; scroll reveals are skipped under reduced
+  motion and without JavaScript. All content remains visible without JS.
+- The mobile navigation is a native `<details>` disclosure. Escape is scoped to the mobile
+  breakpoint; desktop Escape no longer hides the menu or moves focus to the body.
+- The gallery shows 10 of 43 photos initially and reveals the rest with **View more**. Below 1080 px
+  the package cards and gallery become snap strips with a counter and progress indicator.
+- The preview build strips live EmailJS configuration, and the controller honours `data-preview`, so
+  copied production settings cannot turn a regenerated preview into a live sender.
+- The $130 roving photographer add-on is published as an always-visible “must-try” promotion. Its
+  controls are enabled only for the Roaming Photobooth and are disabled and cleared for other services.
+
+## Review remediation evidence
+
+- **IR-4C6D93B94CABC1E2 — live sender:** `createEmailJsSender()` now returns `{ send }`, matching the
+  simulator. Node tests call the same `.send()` interface. A browser check loads production HTML with
+  fake live IDs, mocks reCAPTCHA and EmailJS, and confirms one request and the live success message.
+- **IR-07B238DC6091F6D0 — preview bind:** `package.json`, `README.md` and the builder usage now use
+  `python -m http.server 4173 --bind 127.0.0.1 --directory preview`. A unit test asserts the command.
+- **IR-43BA42AFD6565EFE — desktop Escape:** the Escape handler requires `mobile.matches`. A 1440 px
+  browser check focuses a nav link, presses Escape, and confirms the menu stays open and focus stays
+  on the link.
+- **IR-5E54FBFE32C0999C — preview live mode:** the builder writes a blank EmailJS module, and the
+  controller ignores live configuration when `data-preview="true"`. A browser check injects fake live
+  settings and confirms simulation with zero provider requests.
+- **IR-8C447D5C03E622F9 — template field:** `docs/EMAILJS-TEMPLATE.md` now includes
+  `{{roving_photographer}}` in the sample payload, body, field contract and delivery checklist. A
+  content test enforces the documented variable.
+- **IR-971AEDC8C8443E20 — $130 bundle:** the owner confirmed $130 for the Roaming Photobooth only.
+  The block is always visible as a “must-try” add-on, but its controls are disabled and cleared for
+  other services. Validation rejects any answer without the Roaming Photobooth and the email payload
+  normalises it to “Not answered”. Node, content and browser tests enforce the scope.
+- **Deployment gate:** `scripts/check-live-config.mjs` blocks the workflow unless `liveSending` is true
+  and all four public settings are present. The workflow runs it before the FTPS upload; a test checks
+  the order.
+- **IR-24ED934B83D8CA9C — docs:** `docs/FRONTEND.md`, `docs/REQUIREMENTS.md`, `docs/VERIFICATION.md`,
+  `docs/README.md` and `docs/RELEASE-READINESS.md` now describe Warm Frame, four services and the
+  43-photo scope.
+
+## Evidence detail
+
+- Screenshots: `docs/verification/screenshots/` (desktop, mobile, laptop, full-page, gallery,
+  packages, enquiry, mobile menu, sticky CTA, 404, preview success/error and public fail-closed).
+- Lighthouse report: `docs/verification/lighthouse.json` and `lighthouse.html`, run on the current
+  production build with zero contrast failures.
+- Browser log: `docs/verification/browser-results.json` (54 checks, 0 failed).
+- The preview is served from generated `preview/`; it is gitignored, noindex and not the production
+  upload.
+- No new dependencies were added.
+
+## Production-only checks still required
+
+- Real EmailJS delivery through the dedicated Sydney service/template and confirmed inbox.
+- Live reCAPTCHA v2 rendering and validation at 320 px and desktop.
+- HTTPS, canonical host, redirects, security headers and actual JavaScript `Cache-Control`.
+- One labelled test enquiry, including the roving photographer answer, with Reply-To verification.
+- Live confirmation that the published photos, privacy notice, claims and $130 scope match the
+  approvals in [APPROVALS.md](APPROVALS.md).
+- Cross-browser checks in Firefox/Safari.

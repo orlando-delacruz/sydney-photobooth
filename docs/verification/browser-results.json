@@ -1,0 +1,280 @@
+{
+  "ranAt": "2026-11-29T09:21:27.315Z",
+  "preview": "http://127.0.0.1:4173/",
+  "browser": "Chromium 153.0.8010.12 (Playwright)",
+  "total": 54,
+  "passed": 54,
+  "failed": 0,
+  "results": [
+    {
+      "group": "Public page and navigation",
+      "name": "the page loads without console errors or failed local requests",
+      "status": "pass"
+    },
+    {
+      "group": "Public page and navigation",
+      "name": "the preview has the Sydney title, description, canonical and noindex metadata",
+      "status": "pass"
+    },
+    {
+      "group": "Public page and navigation",
+      "name": "a public host with incomplete EmailJS settings disables the form instead of simulating",
+      "status": "pass"
+    },
+    {
+      "group": "Public page and navigation",
+      "name": "a preview build ignores copied live EmailJS settings and stays simulated",
+      "status": "pass"
+    },
+    {
+      "group": "Public page and navigation",
+      "name": "all section links move to a real target",
+      "status": "pass"
+    },
+    {
+      "group": "Public page and navigation",
+      "name": "all package rows carry the exact catalogue name, duration, price and unit",
+      "status": "pass"
+    },
+    {
+      "group": "Package prefill",
+      "name": "every package action preselects its package and matching service",
+      "status": "pass"
+    },
+    {
+      "group": "Package prefill",
+      "name": "choosing another package after the hash is already #enquiry still returns to the form",
+      "status": "pass"
+    },
+    {
+      "group": "Form and simulated delivery",
+      "name": "a configured live form sends exactly one EmailJS request and shows success",
+      "status": "pass"
+    },
+    {
+      "group": "Form and simulated delivery",
+      "name": "a successful send shows success only after the sender resolves, then clears the form",
+      "status": "pass"
+    },
+    {
+      "group": "Form and simulated delivery",
+      "name": "optional fields can be omitted on a successful send",
+      "status": "pass"
+    },
+    {
+      "group": "Form and simulated delivery",
+      "name": "a rejected send keeps all entries and explains the failure",
+      "status": "pass"
+    },
+    {
+      "group": "Form and simulated delivery",
+      "name": "a timed-out send preserves entries and warns that delivery is unconfirmed",
+      "status": "pass"
+    },
+    {
+      "group": "Form and simulated delivery",
+      "name": "a network failure preserves entries and explains the failure",
+      "status": "pass"
+    },
+    {
+      "group": "Form and simulated delivery",
+      "name": "two submissions while one is in flight make one request",
+      "status": "pass"
+    },
+    {
+      "group": "Form and simulated delivery",
+      "name": "blank name and an invalid email are blocked with inline messages",
+      "status": "pass"
+    },
+    {
+      "group": "Form and simulated delivery",
+      "name": "a past date is blocked",
+      "status": "pass"
+    },
+    {
+      "group": "Form and simulated delivery",
+      "name": "tampered option values and a service/package mismatch are blocked",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "the skip link is first, visible on focus and moves to main",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "keyboard focus is visible on navigation and controls",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "Escape does not hide desktop navigation or move focus away",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "FAQ disclosures toggle with Enter and keep a visible focus ring",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "a package action works from the keyboard and lands on the form",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "the $130 roving photographer option is limited to the Roaming Photobooth",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "every form control has an associated label",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "heading levels are logical and no raster image is missing alt text",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "the palette pairs meet WCAG AA contrast",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "body copy and primary actions meet the readability floor",
+      "status": "pass"
+    },
+    {
+      "group": "Keyboard and accessibility",
+      "name": "the initial mobile payload stays within the performance budget",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "desktop layout has no horizontal page overflow and all photos load",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "tablet layout has no horizontal page overflow and all photos load",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "mobile layout has no horizontal page overflow and all photos load",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "small layout has no horizontal page overflow and all photos load",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "hero, gallery, packages and enquiry screenshots are captured at desktop and mobile",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "preview success and failure states are captured for review",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "a 304px spam widget cannot widen a 320px page",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "320px layout and the mobile disclosure work without page overflow",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "the mobile sticky enquiry bar shows after the hero, hides over the form and is absent without JS",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "the active nav link is marked while its section is in view",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "with motion allowed, cards stay hidden until scrolled into view, then reveal once",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "disclosures expand and collapse smoothly and settle in the right state",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "reduced motion and no JS show every element immediately",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "all nine packages are visible cards in a three-column grid on desktop",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "on mobile the package cards and gallery scroll in snap strips with a position indicator",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "the desktop gallery shows 10 of 43 photos and View more reveals the rest",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "photos open in a lightbox that steps with the keyboard and returns focus",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "every button carries an icon",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "service cards share one height per row and Backdrops is a fourth service",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "the Backdrops enquiry button pre-selects the service in the form",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "card hover is a smooth transition rather than a jump",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "the footer has a CTA band, grouped navigation and no overflow at 320px",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "the mobile navigation remains usable with JavaScript disabled",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "200% text size at tablet width does not create horizontal page scrolling",
+      "status": "pass"
+    },
+    {
+      "group": "Metadata and assets",
+      "name": "the share image is 1200 by 630 and the preview robots file blocks crawling",
+      "status": "pass"
+    }
+  ]
+}

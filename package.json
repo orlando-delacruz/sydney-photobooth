@@ -1,0 +1,14 @@
+{
+  "name": "sydney-photobooth",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "One-page Sydney Photobooth website",
+  "scripts": {
+    "serve": "python -m http.server 4173 --bind 127.0.0.1 --directory preview",
+    "preview:build": "node scripts/build-preview.mjs",
+    "test": "node --test tests/*.test.js",
+    "verify": "node scripts/verify.mjs",
+    "images": "node scripts/build-images.mjs"
+  }
+}

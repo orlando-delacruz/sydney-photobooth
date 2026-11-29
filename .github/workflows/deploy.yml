@@ -1,0 +1,55 @@
+name: Deploy site to Namecheap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: namecheap-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify live enquiry configuration
+        run: node scripts/check-live-config.mjs
+
+      - name: Install lftp
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp
+
+      - name: Upload site/ over FTPS
+        env:
+          FTP_SERVER: ${{ secrets.NAMECHEAP_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.NAMECHEAP_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.NAMECHEAP_FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.NAMECHEAP_FTP_DIR }}
+        run: |
+          set -euo pipefail
+          : "${FTP_SERVER:?Missing NAMECHEAP_FTP_SERVER}"
+          : "${FTP_USERNAME:?Missing NAMECHEAP_FTP_USERNAME}"
+          : "${FTP_PASSWORD:?Missing NAMECHEAP_FTP_PASSWORD}"
+          : "${FTP_DIR:?Missing NAMECHEAP_FTP_DIR}"
+
+          lftp -c "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate yes;
+            set net:timeout 20;
+            set net:max-retries 3;
+            open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\";
+            mirror --reverse --verbose --parallel=4 --exclude-glob .git* ./site/ \"$FTP_DIR\";
+          "

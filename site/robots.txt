@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://photoboothsydneyhire.com.au/sitemap.xml

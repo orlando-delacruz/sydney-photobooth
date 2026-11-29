@@ -1,0 +1,171 @@
+# Release readiness
+
+**Updated:** 29 November 2026  
+**Target:** <https://photoboothsydneyhire.com.au/>  
+**Status:** Owner approvals received 29 November 2026. Local build is verified; production deployment
+is pending the Sydney EmailJS/reCAPTCHA credentials, Namecheap access, HTTPS and the live test.
+
+No Namecheap account settings, DNS records, email records, files or live enquiries were changed in
+this work.
+
+## Owner approvals (29 November 2026)
+
+See [APPROVALS.md](APPROVALS.md). Production upload, all 43 gallery photos plus hero/service imagery,
+the privacy notice, the approved business claims and one labelled live test are approved. The $130
+roving photographer add-on is approved **only with the Roaming Photobooth**. The designated Sydney
+inbox is `photoboothsydneyhire@gmail.com`. WordPress is rejected; the owner wants GitHub-connected
+automatic deployment to Namecheap.
+
+## Current public domain state (read-only check)
+
+Checked from this machine on 29 November 2026; the state was unchanged from 28 November:
+
+| Item | Observed |
+| --- | --- |
+| A record | `192.64.119.73` |
+| Nameservers | `dns1.registrar-servers.com`, `dns2.registrar-servers.com` |
+| MX | `eforward1`–`eforward5.registrar-servers.com` (Namecheap email forwarding) |
+| HTTP | `200`, Namecheap parking page, `Server: nginx/1.28.3 (Ubuntu)` |
+| HTTPS | Connection timed out; no working HTTPS response observed |
+| Hosting product | **Not confirmed** — no cPanel/EasyWP product, document root or account access available |
+| Existing site files | A Namecheap parking page is public. Capture the hosting account’s document root and DNS settings before changing anything. |
+
+The MX records must be preserved unless the client explicitly asks for an email migration.
+
+## Current review remediation (29 November 2026)
+
+- **Live sender contract:** both sender factories now return `{ send }`. A browser regression loads
+  the production page with fake live settings, mocks reCAPTCHA and the EmailJS endpoint, and confirms
+  exactly one request and the live success state.
+- **Preview live-mode isolation:** the preview builder now writes a blank `emailjs-config.js`, and the
+  controller ignores live settings when `data-preview="true"`. A preview with copied live settings
+  still simulates on loopback and never contacts EmailJS.
+- **Preview network isolation:** `npm run serve`, the README command and the builder usage now bind
+  Python’s server to `127.0.0.1`. A shared preview needs an approved, access-controlled host.
+- **Desktop keyboard navigation:** Escape-to-close and focus restoration now run only at the mobile
+  breakpoint. On desktop the navigation stays open and focus stays on the current link.
+- **Roving photographer template:** the EmailJS template specification now includes
+  `{{roving_photographer}}` in the payload, body, field contract and live delivery checklist.
+- **Scoped photographer add-on:** the owner confirmed $130 for the Roaming Photobooth only. The form
+  states that scope and no longer advertises “any booth package”.
+- **Documentation alignment:** the frontend specification, requirements and release records now
+  describe the current Warm Frame design, four services and 43-photo gallery.
+
+## Earlier remediation (29 November 2026)
+
+- **Public form fail-closed:** simulation is limited to loopback/local preview. A public host with
+  missing or disabled EmailJS configuration disables every field and the submit button and shows an
+  unavailable message. It never simulates or clears visitor details.
+- **Date validation:** date-only values are checked as calendar dates. “Today” and the input minimum
+  use `Australia/Sydney`, not the visitor’s local noon/UTC conversion.
+- **Cache:** `deploy/htaccess.example` revalidates JavaScript instead of caching it for a month.
+  Mutable EmailJS configuration must not be held by a stale cache.
+- **Preview protection:** `node scripts/build-preview.mjs` generates `preview/` with noindex robots
+  metadata and a disallow-all robots file. `preview/` is gitignored and is not the production upload.
+  Staging-only header and robots examples are in `deploy/`.
+- **Spam widget:** reCAPTCHA v2 renders compact at 420 px and below, and the widget container has
+  internal overflow so a normal-size widget cannot widen the page.
+- **Package copy:** setup/styling/pack-down is now scoped to booth and 360 packages, not the
+  instant-print photographer.
+
+## Release gates and blockers
+
+| # | Blocker | Why it matters | Status |
+| --- | --- | --- | --- |
+| 1 | Written production approval | Uploading, DNS changes and real test sends are explicitly gated | **Given 29 Nov 2026** |
+| 2 | Namecheap account access and hosting product | Need the exact document root and FTP/SFTP details; WordPress is rejected | **Not available** |
+| 3 | Dedicated Sydney EmailJS service and template | Live sending must not reuse the older sites’ template or inbox; the template must include `{{roving_photographer}}` | **IDs missing** |
+| 4 | Sydney inbox address | The template must have a fixed, monitored client recipient | **Confirmed: photoboothsydneyhire@gmail.com** |
+| 5 | reCAPTCHA v2 site/secret keys | The live form must require the spam check | **Missing** |
+| 6 | Photo approval for Sydney reuse | All 43 gallery photos plus hero and service imagery | **Given 29 Nov 2026** |
+| 7 | Privacy notice approval | The notice beside the form before public collection | **Given 29 Nov 2026** |
+| 8 | Claim confirmations | Public liability cover, travel fee, 360 extension rate, space/power, setup wording, badges and Backdrops copy | **Given 29 Nov 2026** |
+| 9 | HTTPS and canonical host | No HTTPS response today; decide apex vs `www` and install a certificate | **Not configured** |
+| 10 | Backup and rollback capture | Preserve current DNS, mailbox forwarding and any hosting files before upload | **Not captured** |
+| 11 | One labelled live test enquiry | Only after a working Sydney EmailJS path and inbox | **Not sent** |
+| 12 | Actual live cache headers | Confirm JavaScript revalidation after the host applies the configuration | **Not verified** |
+| 13 | Roving photographer bundle price | $130 approved for the Roaming Photobooth only; public copy now states the scope | **Approved 29 Nov 2026** |
+| 14 | GitHub-to-Namecheap deployment | GitHub Actions FTPS workflow prepared; repository, hosting details and secrets still needed | **Not configured** |
+
+### If the plan is WordPress-only
+
+If the Namecheap product is EasyWP or another managed WordPress plan, **stop before changing the
+build**. The site is a static HTML/CSS/JS page and cannot be dropped into a WordPress document root
+as a normal static site without a hosting decision. Options would be a static-capable shared plan,
+a subdomain/VPS, or rebuilding as a WordPress theme. That decision belongs to the owner.
+
+## Pre-release checklist
+
+1. Get written approval for the production upload and the live test enquiry.
+2. Confirm the Namecheap product, domain document root, cPanel/FTP/SFTP access, SSL availability and
+   mailbox routing. Confirm the plan is not WordPress-only.
+3. Capture a backup:
+   - current DNS zone (A, CNAME, MX, TXT),
+   - Namecheap email forwarding rules,
+   - existing document-root files and `.htaccess` if present,
+   - any current hosting settings that will change.
+4. Create the dedicated Sydney EmailJS service and template, fixed recipient, Reply-To, subject,
+   `{{roving_photographer}}`, and reCAPTCHA v2. Collect the four public values and set
+   `liveSending: true` only when the template and inbox are ready.
+5. Record the photo, privacy and claim approvals in [APPROVALS.md](APPROVALS.md). Keep the approved
+   copy as published; do not add unapproved phone, social, review or travel claims.
+6. Upload **only the contents of `site/`** to the confirmed document root. Do not upload `docs/`,
+   `tests/`, `scripts/`, `preview/`, the reference projects, screenshots or local preview files.
+7. Configure HTTPS and choose one canonical host. The page currently uses
+   `https://photoboothsydneyhire.com.au/` (apex, no `www`). Either redirect `www` to the apex or
+   change the canonical and redirects consistently.
+8. Verify the live page, assets, section links, package prefill, mobile layout, security headers and
+   the actual JavaScript `Cache-Control` response. Confirm that changing a public config is visible
+   after a reload in a browser that loaded the site before the change.
+9. Send one labelled test enquiry. Confirm it arrives at `photoboothsydneyhire@gmail.com` with the
+   expected fields, roving photographer answer, subject and visitor Reply-To. Record the result.
+10. Keep the DNS/MX backup until the live site and email have been stable through a rollback window.
+
+## Hosting and security notes
+
+- The site is static. No PHP, database, WordPress, build step or server-side form handler is needed.
+- `site/robots.txt` allows indexing and points at the sitemap. The production page should be
+  indexable. The generated `preview/` copy is noindex and disallows crawling; a public staging host
+  must still use access protection and approved photos.
+- The form posts to EmailJS from the browser. Use a dedicated template, fixed recipient, origin
+  restrictions and reCAPTCHA. Never put an EmailJS private key, SMTP password or CAPTCHA secret in
+  `site/`. Setting `liveSending:false` on a public host disables the form; it does not simulate.
+- If the confirmed host is Apache/LiteSpeed, `deploy/htaccess.example` can be reviewed for HTTPS,
+  basic security headers and JavaScript revalidation. It is outside `site/` so it cannot be uploaded
+  accidentally. If the host is nginx, configure the equivalent in the hosting panel.
+- Preserve MX records and email forwarding. Publishing a website does not require changing them.
+- Do not add analytics, tracking pixels or social embeds without a privacy review.
+
+## Rollback
+
+1. Restore the saved document-root files, or remove the new site files and restore the parking page
+   if that is the correct previous state.
+2. Restore the saved DNS zone and `.htaccess` if they were changed.
+3. Re-check HTTP/HTTPS and MX records.
+4. If the enquiry flow is the only failure, restore the last known-good EmailJS configuration and
+   template. If live sending cannot be restored, leave the public form in its disabled unavailable
+   state. **Do not enable simulation on the public site.** Setting `liveSending:false` on a public
+   host now fails closed automatically.
+5. Record the rollback and the remaining issue in this document.
+
+## Local evidence
+
+- Protected preview: `http://127.0.0.1:4173/` (generated noindex copy)
+- Browser results: `docs/verification/browser-results.json` (54/54 checks)
+- Unit tests: 60/60 passing, including 24/24 with `TZ=Pacific/Auckland`
+- Lighthouse 13.6.0: Accessibility 100, Best Practices 100, SEO 100 on the production build
+  (`docs/verification/lighthouse.json`)
+- Design system: [DESIGN.md](../DESIGN.md) and [PRODUCT.md](../PRODUCT.md)
+- Screenshots: `docs/verification/screenshots/` including the public-host fail-closed state
+- Review report: `docs/review/implementation-review.md`
+- Owner approvals: `docs/APPROVALS.md`
+- Deployment setup: `docs/DEPLOYMENT.md`
+- Detailed results: [VERIFICATION-RESULTS.md](VERIFICATION-RESULTS.md)
+
+## Photo library, badges and add-on approvals
+
+- All 43 gallery photos, including the third-party names and places listed in `docs/CONTENT-CHECKLIST.md`, are approved for Sydney reuse as of 29 November 2026.
+- The "Best seller", "Top rated", "Basic", "Most Popular", "Best Value" and "360 experience" ribbons and badges are approved.
+- The current Backdrops wording and inclusions are approved; no price was supplied, so Backdrops remains unpriced.
+- The $130 roving photographer add-on is approved **for the Roaming Photobooth only**. The form states that scope.
+- The Sydney EmailJS template must include `{{roving_photographer}}`; the template specification and delivery checklist do. The live provider template still needs the same change.
