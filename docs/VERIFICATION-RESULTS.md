@@ -142,5 +142,7 @@ The regenerated evidence is in `docs/verification/browser-results.json`,
 - **Live form:** reCAPTCHA v2 and the EmailJS configuration loaded; one labelled test enquiry
   (`TEST — Sydney Photobooth website verification`) was submitted and the page returned
   **“Enquiry sent.”**
-- **Pending verification:** inbox receipt/Reply-To, HTTPS certificate installation, Force HTTPS,
-  canonical redirects, live cache headers and cross-browser checks.
+- **HTTPS:** Namecheap Standard SSL installed; apex and `www` return HTTP 200 over TLS.
+- **Redirects:** HTTP → HTTPS and `www` → apex both return 301.
+- **Cache:** `emailjs-config.js` returns `Cache-Control: no-cache, must-revalidate`.
+- **Pending verification:** inbox receipt/Reply-To and cross-browser checks.

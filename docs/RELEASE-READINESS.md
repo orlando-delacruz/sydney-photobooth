@@ -2,22 +2,24 @@
 
 **Updated:** 1 December 2026  
 **Target:** <https://photoboothsydneyhire.com.au/>  
-**Status:** Deployed on 1 December 2026 at <http://photoboothsydneyhire.com.au/>. The live enquiry
-form accepted one labelled test submission through EmailJS and reCAPTCHA. The Namecheap SSL
-certificate is still pending, so HTTPS and the final inbox confirmation remain.
+**Status:** Deployed on 1 December 2026 at <https://photoboothsydneyhire.com.au/>. The SSL certificate
+is installed, Force HTTPS and the apex canonical redirect are active, and one labelled live enquiry
+was accepted by EmailJS and reCAPTCHA. Inbox/Reply-To confirmation remains.
 
 On 1 December 2026 the site was uploaded over FTPS, the `@` and `www` DNS records were pointed at the
-Namecheap hosting server, a dedicated FTP account and four GitHub Actions secrets were created, and
-one live test enquiry was submitted. MX/email-forwarding records were not changed.
+Namecheap hosting server, a dedicated FTP account and four GitHub Actions secrets were created, the
+Standard SSL certificate was installed, and one live test enquiry was submitted. MX/email-forwarding
+records were not changed.
 
 ## Live deployment (1 December 2026)
 
-- **Live URL:** <http://photoboothsydneyhire.com.au/> (HTTPS pending certificate).
+- **Live URL:** <https://photoboothsydneyhire.com.au/>.
 - **Deployment:** GitHub Actions run `46578374701` passed the live-config gate and FTPS upload.
 - **DNS:** `@` A record points to `162.0.235.4`; `www` CNAME points to the apex. MX/email forwarding unchanged.
 - **FTP:** dedicated `sydney-deploy` account restricted to `public_html`; four GitHub Actions secrets added.
+- **TLS:** Namecheap Standard SSL installed; certificate covers apex and `www`.
+- **HTTPS/canonical:** HTTP redirects to HTTPS; `www` redirects to the apex. JavaScript revalidates (`Cache-Control: no-cache, must-revalidate`).
 - **Live test:** one labelled enquiry was submitted to the live form; EmailJS/reCAPTCHA accepted it and the page showed “Enquiry sent.” Inbox delivery and Reply-To still need confirmation.
-- **Pending:** Namecheap Standard SSL is still being verified; enable Force HTTPS after it installs.
 
 ## Owner approvals (29 November 2026)
 
@@ -104,10 +106,10 @@ are superseded by the section above.
 | 6 | Photo approval for Sydney reuse | All 43 gallery photos plus hero and service imagery | **Given 29 Nov 2026** |
 | 7 | Privacy notice approval | The notice beside the form before public collection | **Given 29 Nov 2026** |
 | 8 | Claim confirmations | Public liability cover, travel fee, 360 extension rate, space/power, setup wording, badges and Backdrops copy | **Given 29 Nov 2026** |
-| 9 | HTTPS and canonical host | No HTTPS response today; decide apex vs `www` and install a certificate | **Certificate pending at Namecheap; HTTP live** |
+| 9 | HTTPS and canonical host | No HTTPS response today; decide apex vs `www` and install a certificate | **Active: SSL installed, Force HTTPS and apex canonical verified** |
 | 10 | Backup and rollback capture | Preserve current DNS, mailbox forwarding and any hosting files before upload | **DNS/MX recorded; no file backup** |
 | 11 | One labelled live test enquiry | Only after a working Sydney EmailJS path and inbox | **Submitted 1 Dec 2026; form success; inbox confirmation pending** |
-| 12 | Actual live cache headers | Confirm JavaScript revalidation after the host applies the configuration | **Not verified** |
+| 12 | Actual live cache headers | Confirm JavaScript revalidation after the host applies the configuration | **Verified: `no-cache, must-revalidate`** |
 | 13 | Photographer bundle price | Roaming Photobooth and the $130 add-on were removed on 1 December 2026 | **Closed** |
 | 14 | GitHub-to-Namecheap deployment | GitHub Actions FTPS workflow prepared; repository, hosting details and secrets still needed | **Configured; run 46578374701 passed** |
 
