@@ -17,7 +17,7 @@ records were not changed.
 - **Live URL:** <https://photoboothsydneyhire.com.au/>.
 - **Deployment:** GitHub Actions run `46578374701` passed the live-config gate and FTPS upload.
 - **SEO remediation:** run `46587669500` deployed the 155-character meta description, `LocalBusiness` JSON-LD with the Backdrops `AggregateOffer`, and the sitemap `lastmod`. `/index.html` and `https://www` redirect to the apex.
-- **Search Console:** property `https://photoboothsydneyhire.com.au/` verified by HTML meta tag; sitemap `https://photoboothsydneyhire.com.au/sitemap.xml` submitted successfully with one discovered page. Indexing was requested; URL inspection currently reports “Discovered — currently not indexed”. The verification tag deployed in run `46590549121`.
+- **Search Console:** property `https://photoboothsydneyhire.com.au/` verified by HTML meta tag; sitemap `https://photoboothsydneyhire.com.au/sitemap.xml` submitted successfully with one discovered page. Indexing was requested; URL inspection currently reports “Discovered — currently not indexed”. After the property transfer, the original verification tag became an unused ownership token and was removed in run `46595767671` to prevent the previous owner from re-verifying.
 - **DNS:** `@` A record points to `162.0.235.4`; `www` CNAME points to the apex. MX/email forwarding unchanged.
 - **FTP:** dedicated `sydney-deploy` account restricted to `public_html`; four GitHub Actions secrets added.
 - **TLS:** Namecheap Standard SSL installed; certificate covers apex and `www`. The old domain-validation file was removed from `.well-known/pki-validation/` on 1 December 2026; the directory remains and the file URL now returns 404.
