@@ -72,7 +72,7 @@ test('structured data describes the local business and all three services', () =
   const faqSection = html.split('id="faq"')[1].split('id="enquiry-section"')[0]
   assert.equal((faqSection.match(/<details\b/g) || []).length, 7)
   for (const question of faq.mainEntity) {
-    assert.ok(html.includes(question.name), `visible FAQ is missing: ${question.name}`)
+    assert.ok(faqSection.includes(question.name), `visible FAQ is missing: ${question.name}`)
   }
 })
 
