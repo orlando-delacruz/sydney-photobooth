@@ -143,6 +143,7 @@ The regenerated evidence is in `docs/verification/browser-results.json`,
   (`TEST — Sydney Photobooth website verification`) was submitted and the page returned
   **“Enquiry sent.”**
 - **HTTPS:** Namecheap Standard SSL installed; apex and `www` return HTTP 200 over TLS.
+- **SSL validation cleanup:** removed `01a210b5-e363-731d-a680-f3b5e673b08a.txt` from `.well-known/pki-validation/`; the directory remains and the file URL returns 404.
 - **Redirects:** HTTP → HTTPS and `www` → apex both return 301.
 - **Cache:** `emailjs-config.js` returns `Cache-Control: no-cache, must-revalidate`.
 - **Inbox receipt:** confirmed 1 December 2026 at 13:06. The test email “Sydney Photobooth enquiry — Website Test” arrived at the Sydney inbox with the expected name, email, event date, venue, service, package and message, plus the EmailJS footer.

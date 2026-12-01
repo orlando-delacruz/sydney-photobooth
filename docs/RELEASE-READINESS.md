@@ -19,7 +19,7 @@ records were not changed.
 - **Search Console:** property `https://photoboothsydneyhire.com.au/` verified by HTML meta tag; sitemap `https://photoboothsydneyhire.com.au/sitemap.xml` submitted successfully with one discovered page. Indexing was requested; URL inspection currently reports “Discovered — currently not indexed”. The verification tag deployed in run `46590549121`.
 - **DNS:** `@` A record points to `162.0.235.4`; `www` CNAME points to the apex. MX/email forwarding unchanged.
 - **FTP:** dedicated `sydney-deploy` account restricted to `public_html`; four GitHub Actions secrets added.
-- **TLS:** Namecheap Standard SSL installed; certificate covers apex and `www`.
+- **TLS:** Namecheap Standard SSL installed; certificate covers apex and `www`. The old domain-validation file was removed from `.well-known/pki-validation/` on 1 December 2026; the directory remains and the file URL now returns 404.
 - **HTTPS/canonical:** HTTP redirects to HTTPS; `www` and `/index.html` redirect to the apex. `http://www` still takes two hops because LiteSpeed applies a same-host HTTPS redirect before `.htaccess`; cPanel reports Force HTTPS Off, so the extra hop is not exposed as a toggle. JavaScript revalidates (`Cache-Control: no-cache, must-revalidate`).
 - **Live test:** one labelled enquiry was submitted to the live form; EmailJS/reCAPTCHA accepted it and the page showed “Enquiry sent.” The test email arrived at the Sydney inbox on 1 December 2026 with the expected fields and EmailJS footer. The Reply-To header still needs confirmation.
 
