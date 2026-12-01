@@ -153,4 +153,5 @@ The regenerated evidence is in `docs/verification/browser-results.json`,
 - **Structured data:** `LocalBusiness` with `priceRange` and nine offers, including the Backdrops `AggregateOffer` at 450 AUD; the logo now uses `logo-640.webp`.
 - **Sitemap:** one canonical URL with `lastmod` `2026-12-01`; `changefreq` and `priority` removed.
 - **Tests:** new `tests/seo.test.js` parses the JSON-LD, checks the FAQ and offer data, validates the sitemap XML and enforces the description length. Node suite **63/63**, Auckland **24/24**, browser **54/54**.
-- **Redirect example:** `deploy/htaccess.example` now redirects `/index.html` to `/` and collapses `http://www` to the HTTPS apex in one hop. Live `.htaccess` upload is separate from the GitHub site deployment.
+- **Live deployment:** GitHub Actions run `46587669500` completed; the live HTML hash matches `site/index.html`, the live sitemap has the new `lastmod`, and `/index.html` plus `https://www` redirect to the apex. The root `.htaccess` was updated manually and is not part of the site upload.
+- **Remaining redirect:** `http://www` still takes two hops because the host applies Force HTTPS before `.htaccess`; the canonical result is correct.

@@ -15,10 +15,11 @@ records were not changed.
 
 - **Live URL:** <https://photoboothsydneyhire.com.au/>.
 - **Deployment:** GitHub Actions run `46578374701` passed the live-config gate and FTPS upload.
+- **SEO remediation:** run `46587669500` deployed the 155-character meta description, `LocalBusiness` JSON-LD with the Backdrops `AggregateOffer`, and the sitemap `lastmod`. `/index.html` and `https://www` redirect to the apex.
 - **DNS:** `@` A record points to `162.0.235.4`; `www` CNAME points to the apex. MX/email forwarding unchanged.
 - **FTP:** dedicated `sydney-deploy` account restricted to `public_html`; four GitHub Actions secrets added.
 - **TLS:** Namecheap Standard SSL installed; certificate covers apex and `www`.
-- **HTTPS/canonical:** HTTP redirects to HTTPS; `www` redirects to the apex. JavaScript revalidates (`Cache-Control: no-cache, must-revalidate`).
+- **HTTPS/canonical:** HTTP redirects to HTTPS; `www` and `/index.html` redirect to the apex. `http://www` still takes two hops because the host applies Force HTTPS before `.htaccess`. JavaScript revalidates (`Cache-Control: no-cache, must-revalidate`).
 - **Live test:** one labelled enquiry was submitted to the live form; EmailJS/reCAPTCHA accepted it and the page showed “Enquiry sent.” Inbox delivery and Reply-To still need confirmation.
 
 ## Owner approvals (29 November 2026)
