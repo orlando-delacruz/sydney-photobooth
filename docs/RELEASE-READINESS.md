@@ -4,7 +4,8 @@
 **Target:** <https://photoboothsydneyhire.com.au/>  
 **Status:** Deployed on 1 December 2026 at <https://photoboothsydneyhire.com.au/>. The SSL certificate
 is installed, Force HTTPS and the apex canonical redirect are active, and one labelled live enquiry
-was accepted by EmailJS and reCAPTCHA. Inbox/Reply-To confirmation remains.
+was accepted by EmailJS and reCAPTCHA. The test email arrived at the Sydney inbox, and its Reply-To
+addresses the visitor at `website-test@example.com`.
 
 On 1 December 2026 the site was uploaded over FTPS, the `@` and `www` DNS records were pointed at the
 Namecheap hosting server, a dedicated FTP account and four GitHub Actions secrets were created, the
@@ -21,7 +22,7 @@ records were not changed.
 - **FTP:** dedicated `sydney-deploy` account restricted to `public_html`; four GitHub Actions secrets added.
 - **TLS:** Namecheap Standard SSL installed; certificate covers apex and `www`. The old domain-validation file was removed from `.well-known/pki-validation/` on 1 December 2026; the directory remains and the file URL now returns 404.
 - **HTTPS/canonical:** HTTP redirects to HTTPS; `www` and `/index.html` redirect to the apex. `http://www` still takes two hops because LiteSpeed applies a same-host HTTPS redirect before `.htaccess`; cPanel reports Force HTTPS Off and exposes no toggle, so this needs a host-level LiteSpeed change. JavaScript revalidates (`Cache-Control: no-cache, must-revalidate`).
-- **Live test:** one labelled enquiry was submitted to the live form; EmailJS/reCAPTCHA accepted it and the page showed “Enquiry sent.” The test email arrived at the Sydney inbox on 1 December 2026 with the expected fields and EmailJS footer. The Reply-To header still needs confirmation.
+- **Live test:** one labelled enquiry was submitted to the live form; EmailJS/reCAPTCHA accepted it and the page showed “Enquiry sent.” The test email arrived at the Sydney inbox on 1 December 2026 with the expected fields and EmailJS footer. Replying to it addresses `website-test@example.com`, confirming Reply-To.
 
 ## Owner approvals (29 November 2026)
 
