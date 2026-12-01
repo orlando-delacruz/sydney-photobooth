@@ -10,7 +10,6 @@
 | Venue or suburb | `venue` | Optional short text. |
 | Service | `service` | Optional choice from the public service catalogue. |
 | Package | `package` | Optional choice from the published packages. |
-| Roving photographer | `roving_photographer` | Optional Yes/No. Always-visible $130 add-on; controls are enabled only for the Roaming Photobooth, disabled and cleared otherwise, and validation rejects it elsewhere. Send `Not answered` when omitted. |
 | Message | `message` | Optional text. Encourage event details and avoid requesting sensitive information. |
 
 Use length limits in the form. Trim text, validate selected values against the displayed options, and send package names from the catalogue. Keep the form useful when the visitor has yet to choose a package. A package action sets the exact corresponding choice and takes the visitor to the form.

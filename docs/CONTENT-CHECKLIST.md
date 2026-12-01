@@ -2,12 +2,12 @@
 
 Checked 28 November 2026 against the read-only Shot and Prints reference project, especially
 `shot-and-prints/src/content/site.js` and `shot-and-prints/Events/`. Rechecked 29 November 2026 after
-the whole-codebase review remediation.
+the whole-codebase review remediation, and updated 1 December 2026 for the three-service scope.
 
 ## Catalogue audit (R2)
 
-All four services and all nine priced packages are present on the page with the source name,
-duration, price and price unit. Prices are AUD.
+All three services and all eight priced packages are present on the page with the source name,
+duration, price and price unit. Prices are AUD. Backdrops is offered from $450.
 
 | Group | Package on page | Source key | Source inquiry ID | Duration | Price | Unit |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,14 +19,14 @@ duration, price and price unit. Prices are AUD.
 | 360 video | The 360 Video Booth — 3 Hours | `360-three-hour` | `premium` | 3 hours | $450 | total |
 | 360 video | The 360 Video Booth — 4 Hours | `360-four-hour` | `package-0689298e` | 4 hours | $600 | total |
 | 360 video | The 360 Video Booth — 5 Hours | `360-five-hour` | `package-2f49d866` | 5 hours | $750 | total |
-| Instant print | Photographer W/ Instant Print | `photographer-instant-print` | `package-d0e0b0d8` | 1 hour | $200 | per hour |
 
-The four services are **Premium Photobooth**, **Roaming Photobooth**, **360 Video Booth** and
-**Backdrops**. Backdrops is unpriced pending client confirmation.
+The three services are **Premium Photobooth**, **360 Video Booth** and **Backdrops**. Backdrops is
+offered from $450. The Roaming Photobooth and Photographer W/ Instant Print package were removed on
+1 December 2026.
 
 ## Inclusion groups
 
-The four experiences remain distinct. Do not copy a 360 feature into the standard print list or
+The three experiences remain distinct. Do not copy a 360 feature into the standard print list or
 vice versa.
 
 ### Photo booth packages (2, 3, 4 and 5 hours)
@@ -55,26 +55,12 @@ vice versa.
 The source lists extended 360 hire at **$150 per additional hour**. It is shown as a group note.
 Confirm the Sydney rate before publication.
 
-The package introduction was corrected during review: it now says “Photo booth and 360 packages
-include setup, styling and pack-down.” It no longer applies booth setup to the instant-print
-photographer package.
-
-### Photographer W/ Instant Print
-
-- One professional roving photographer with an assistant
-- Unlimited shots with one print per session
-- Personalised photo layout
-- Polaroid-style, high-quality prints
-- Customised layout design
-- Online gallery for all photos
-- Soft copies sent via WeTransfer or Google Drive
-- Travel fee may apply depending on your venue — **confirm the Sydney condition**
-- The $200 hourly rate is shown in the price column instead of repeated as an inclusion
+The package introduction says “Photo booth and 360 packages include setup, styling and pack-down.”
 
 ### Service summaries
 
-The four service cards use the source feature lists: eight for Premium, four for Roaming, seven for
-360 and four for Backdrops. They intentionally do not repeat the package-level public liability line.
+The three service cards use the source feature lists: eight for Premium, seven for 360 and four for
+Backdrops. They intentionally do not repeat the package-level public liability line.
 
 ## Photo shortlist
 
@@ -91,7 +77,6 @@ guests without claiming the event location.
 | Hero 02, guests | `hero-guests-*.webp` | `img-3243.webp` | Group in suits with novelty glasses, 4:3 | No event branding text visible | Approved 29 Nov 2026 |
 | Hero 03, 360 | `hero-360-*.webp` | `360-booth.webp` | 360 platform, ring light, gold bollards, 4:3 | Platform says “360 PHOTO BOOTH” generically | Approved 29 Nov 2026 |
 | Premium service | `service-premium-*.webp` | `882cf40f-826e-4cf9-8bb8-4d6e75cafac0.webp` | Guest using the wooden booth, 4:3 | “Marshall” speaker visible; no older company logo | Approved 29 Nov 2026 |
-| Roaming service | `service-roaming-*.webp` | `ccd4d8de-3476-4372-9899-b4cfec954f44.webp` | Candid group with props and glasses, 4:3 | No older company logo | Approved 29 Nov 2026 |
 | 360 service | `service-360-*.webp` | `360-booth-1.webp` | 360 platform with guests waiting, 4:3 | Laptop shows generic “Capture Mode”; no older logo | Approved 29 Nov 2026 |
 | Gallery 01 | `gallery-booth-guests-*.webp` | `187fca97-e3c8-43d1-a1aa-a180d79852a8.webp` | Five guests at a white booth, square | No older logo legible; the booth screen is a photo, confirm on the original | Approved 29 Nov 2026 |
 | Gallery 02 | `gallery-props-*.webp` | `img-3231.webp` | Three guests with props, square | “Welcome” and “Danger! Photo booth is here” props only | Approved 29 Nov 2026 |
@@ -101,9 +86,8 @@ guests without claiming the event location.
 | Gallery 06 | `gallery-setup-*.webp` | `img-3253.webp` | Silver backdrop setup with props table, square | No older logo | Approved 29 Nov 2026 |
 | Social share | `og-sydney-photobooth.jpg` | Derived from `img-3243.webp` | 1200 × 630 crop of the guest group | No text added | Approved 29 Nov 2026 |
 
-There was no clear dedicated roaming-photographer frame in the supplied folder. The roaming card
-uses a candid group frame as the closest representative image; it must be approved as such, or
-replaced with an actual roaming photo before publication.
+The Backdrops service card still uses the approved balloon-arch image; the client is producing new
+backdrop photos, so imagery is unchanged for now.
 
 ### Image optimisation
 
@@ -155,19 +139,17 @@ CFA open day prints, the "Melbourne, Australia" strip, the "Hosanna in the highe
 The package badges and ribbon stickers — "Basic", "Most Popular", "Best Value", "360 experience",
 "Best seller" and "Top rated" — are also approved.
 
-## Backdrops service (approved 29 November 2026)
+## Backdrops service (priced 1 December 2026)
 
-Drafted from the owner's balloon-arch and themed backdrop photos; no price is published.
+- Price: **From $450**.
 - Description: "Themed backdrops and balloon styling that set the scene for your photos, from birthday numbers and names to colour-matched arches for weddings and corporate events."
-- Inclusions: Custom theme and colour palette; Balloon garlands and arches; Personalised names, numbers and signage; Professional setup and pack-down.
-- The enquiry form accepts "Backdrops" as a service. The current wording and inclusions are approved; no price was supplied, so the service remains unpriced.
+- Inclusions: Custom theme and colour palette; Balloon garlands and arches; Personalised names, numbers and signage; Delivery, setup and pack-down.
+- The enquiry form accepts "Backdrops" as a service with no package.
+- New backdrop photos are still being produced; the existing approved balloon-arch image stays in
+  place for now.
 
-## Roving photographer add-on (approved 29 November 2026)
+## Roving photographer add-on (removed 1 December 2026)
 
-The enquiry form shows "Must-try roving photographer add-on — $130" with Yes and No pills. The
-answer is optional and is sent to EmailJS as `roving_photographer` ("Yes", "No" or "Not answered").
-- The $130 price is approved **for the Roaming Photobooth only**. The block stays visible as a
-  promotion, but its controls are disabled until that service is selected, cleared when disabled, and
-  rejected by validation for every other service.
-- The template specification includes `{{roving_photographer}}`. Add it to the live Sydney EmailJS
-  template and confirm the answer reaches the inbox.
+The Roaming Photobooth, Photographer W/ Instant Print package and $130 add-on were removed at the
+client's direction. No photographer or roaming copy appears on the public page, and the EmailJS
+payload no longer carries `roving_photographer`.

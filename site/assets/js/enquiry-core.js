@@ -5,10 +5,7 @@
  * built-in test runner. The browser controller lives in enquiry.js.
  */
 
-export const SERVICES = ['Premium Photobooth', 'Roaming Photobooth', '360 Video Booth', 'Backdrops']
-
-/** The $130 roving photographer add-on is approved for this service only. */
-export const ROVING_SERVICE = 'Roaming Photobooth'
+export const SERVICES = ['Premium Photobooth', '360 Video Booth', 'Backdrops']
 
 export const PACKAGES = [
   { name: 'The Two-Hour Photo Booth', service: 'Premium Photobooth' },
@@ -19,7 +16,6 @@ export const PACKAGES = [
   { name: 'The 360 Video Booth — 3 Hours', service: '360 Video Booth' },
   { name: 'The 360 Video Booth — 4 Hours', service: '360 Video Booth' },
   { name: 'The 360 Video Booth — 5 Hours', service: '360 Video Booth' },
-  { name: 'Photographer W/ Instant Print', service: '' },
 ]
 
 const NAME_MAX = 80
@@ -118,7 +114,6 @@ export function validateEnquiry(
     venue: clean(input.venue),
     service: clean(input.service),
     package: clean(input.package),
-    roving_photographer: clean(input.roving_photographer),
     message: cleanMessage(input.message),
   }
   const errors = {}
@@ -162,13 +157,6 @@ export function validateEnquiry(
     }
   }
 
-  if (values.roving_photographer && !['Yes', 'No'].includes(values.roving_photographer)) {
-    errors.roving_photographer = 'Choose Yes or No.'
-  } else if (values.roving_photographer && values.service !== ROVING_SERVICE) {
-    errors.roving_photographer =
-      'The roving photographer add-on is only available with the Roaming Photobooth.'
-  }
-
   if (values.message.length > MESSAGE_MAX) {
     errors.message = `Keep your message to ${MESSAGE_MAX} characters or fewer.`
   }
@@ -186,11 +174,6 @@ export function validateEnquiry(
  * template must not use triple brackets for visitor input.
  */
 export function buildTemplateParams(values, captchaToken) {
-  const rovingAnswer =
-    values.service === ROVING_SERVICE && ['Yes', 'No'].includes(values.roving_photographer)
-      ? values.roving_photographer
-      : 'Not answered'
-
   return {
     name: values.name,
     email: values.email,
@@ -198,7 +181,6 @@ export function buildTemplateParams(values, captchaToken) {
     venue: values.venue || 'Not provided',
     service: values.service || 'Not sure yet',
     package: values.package || 'Not sure yet',
-    roving_photographer: rovingAnswer,
     message: values.message || 'No message provided.',
     'g-recaptcha-response': captchaToken || '',
   }

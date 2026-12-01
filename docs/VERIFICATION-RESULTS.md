@@ -6,6 +6,10 @@
 **Environment:** Windows 11 Home 10.0.26300, Node 24.19.0, Python 3.15.0, Chromium 153.0.8010.12
 via Playwright 1.63.0.
 
+> **Superseded in part (1 December 2026):** the Roaming Photobooth, Photographer W/ Instant Print
+> package and $130 add-on were removed, and Backdrops is now priced from $450. The 29 November
+> results below remain the historical record; see the 1 December re-verification at the end.
+
 ## Summary
 
 | Suite | Result |
@@ -109,7 +113,23 @@ node scripts/verify.mjs
 - Real EmailJS delivery through the dedicated Sydney service/template and confirmed inbox.
 - Live reCAPTCHA v2 rendering and validation at 320 px and desktop.
 - HTTPS, canonical host, redirects, security headers and actual JavaScript `Cache-Control`.
-- One labelled test enquiry, including the roving photographer answer, with Reply-To verification.
-- Live confirmation that the published photos, privacy notice, claims and $130 scope match the
-  approvals in [APPROVALS.md](APPROVALS.md).
+- One labelled test enquiry with Reply-To verification.
+- Live confirmation that the published photos, privacy notice, claims and Backdrops $450 price
+  match the approvals in [APPROVALS.md](APPROVALS.md).
 - Cross-browser checks in Firefox/Safari.
+
+## Re-verification after the 1 December 2026 scope change
+
+**Run:** 1 December 2026
+**Preview:** <http://127.0.0.1:4173/> rebuilt from the current `site/`.
+
+| Suite | Result |
+| --- | --- |
+| Node catalogue / validation / date / preview / deployment / send seam | **60 passed, 0 failed** |
+| Auckland time-zone enquiry suite (`TZ=Pacific/Auckland`) | **24 passed, 0 failed** |
+| Browser checks (`scripts/verify.mjs`) against the protected preview | **54 passed, 0 failed** |
+| Lighthouse 13.6.0 (production build, mobile) | Accessibility 100, Best Practices 100, SEO 100, zero contrast failures |
+
+The regenerated evidence is in `docs/verification/browser-results.json`,
+`lighthouse.json` and `lighthouse.html`. The three-service scope, eight package cards, Backdrops
+“From $450” and the absence of photographer/roaming copy were checked in the browser suite.

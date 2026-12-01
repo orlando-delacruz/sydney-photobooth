@@ -84,9 +84,8 @@ for (const item of gallery) {
   }
 }
 
-// Service images taken from the gallery library: Backdrops (pink and gold balloon arch) and
-// Roaming Photobooth (instant event prints on cream satin).
-for (const [name, id] of [['service-backdrops', 'gallery-06'], ['service-roaming', 'gallery-37']]) {
+// Backdrops service image taken from the gallery library (pink and gold balloon arch).
+for (const [name, id] of [['service-backdrops', 'gallery-06']]) {
   const item = gallery.find((photo) => photo.id === id)
   for (const width of [480, 720, 960]) {
     await sharp(item.source)

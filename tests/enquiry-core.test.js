@@ -30,11 +30,11 @@ function valid(overrides = {}) {
   }
 }
 
-test('catalogue keeps four services and nine packages', () => {
-  assert.deepEqual(SERVICES, ['Premium Photobooth', 'Roaming Photobooth', '360 Video Booth', 'Backdrops'])
-  assert.equal(PACKAGES.length, 9)
+test('catalogue keeps three services and eight packages', () => {
+  assert.deepEqual(SERVICES, ['Premium Photobooth', '360 Video Booth', 'Backdrops'])
+  assert.equal(PACKAGES.length, 8)
   assert.equal(packageService('The 360 Video Booth — 2 Hours'), '360 Video Booth')
-  assert.equal(packageService('Photographer W/ Instant Print'), '')
+  assert.equal(packageService('Backdrops'), '')
 })
 
 test('valid enquiry passes and trims text', () => {
@@ -166,11 +166,9 @@ test('template params contain only the expected enquiry fields', () => {
     'message',
     'name',
     'package',
-    'roving_photographer',
     'service',
     'venue',
   ])
-  assert.equal(params.roving_photographer, 'Not answered')
   assert.equal(params.event_date, 'Not provided')
   assert.equal(params['g-recaptcha-response'], 'token')
 })
@@ -288,31 +286,10 @@ test('the simulated sender counts one request per call and supports failures', a
   assert.equal(sender.getRequestCount(), 4)
 })
 
-test('the $130 roving photographer add-on is limited to the Roaming Photobooth', () => {
-  const base = { name: 'Alex', email: 'alex@example.com', service: 'Roaming Photobooth' }
-  for (const answer of ['', 'Yes', 'No']) {
-    assert.equal(validateEnquiry({ ...base, roving_photographer: answer }).ok, true, answer)
-  }
-
-  for (const service of ['Premium Photobooth', '360 Video Booth', 'Backdrops', '']) {
-    const result = validateEnquiry({ ...base, service, roving_photographer: 'Yes' })
-    assert.equal(result.ok, false, service || 'no service')
-    assert.match(result.errors.roving_photographer, /Roaming Photobooth/)
-  }
-
-  const bad = validateEnquiry({ ...base, roving_photographer: 'Maybe' })
-  assert.equal(bad.ok, false)
-  assert.equal(bad.errors.roving_photographer, 'Choose Yes or No.')
-
-  assert.equal(
-    buildTemplateParams({ ...base, roving_photographer: 'Yes' }, '').roving_photographer,
-    'Yes'
+test('Backdrops can be booked without a package', () => {
+  const result = validateEnquiry(
+    valid({ service: 'Backdrops', package: '' }),
+    { today: TODAY }
   )
-  assert.equal(
-    buildTemplateParams(
-      { ...base, service: 'Premium Photobooth', roving_photographer: 'Yes' },
-      ''
-    ).roving_photographer,
-    'Not answered'
-  )
+  assert.equal(result.ok, true)
 })

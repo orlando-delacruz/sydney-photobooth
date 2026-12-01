@@ -67,7 +67,8 @@ The workflow fails fast if any secret is missing. Never commit these values.
 Before installing lftp or opening an FTP connection, the workflow runs
 `node scripts/check-live-config.mjs`. It stops the run unless
 `site/assets/js/emailjs-config.js` has `liveSending: true` and non-empty service, template, public and
-reCAPTCHA site keys. The current blank config must be filled before the first deployment.
+reCAPTCHA site keys. The current config has the public IDs; the EmailJS template must also have
+reCAPTCHA v2 enabled with the secret key before the live test.
 
 ### 4. Confirm the workflow
 
@@ -87,7 +88,7 @@ Markdown files are not uploaded.
    - section links and package prefill work;
    - the form shows the live reCAPTCHA;
    - one labelled test enquiry reaches `photoboothsydneyhire@gmail.com`;
-   - the inbox shows the roving photographer answer and the visitor Reply-To.
+   - the inbox shows the expected fields and the visitor Reply-To.
 5. Confirm the JavaScript response revalidates rather than serving a month-old cached config.
 
 ## Safety notes

@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-11-29T09:21:27.315Z",
+  "ranAt": "2026-12-01T02:34:59.710Z",
   "preview": "http://127.0.0.1:4173/",
   "browser": "Chromium 153.0.8010.12 (Playwright)",
   "total": 54,
@@ -123,11 +123,6 @@
     },
     {
       "group": "Keyboard and accessibility",
-      "name": "the $130 roving photographer option is limited to the Roaming Photobooth",
-      "status": "pass"
-    },
-    {
-      "group": "Keyboard and accessibility",
       "name": "every form control has an associated label",
       "status": "pass"
     },
@@ -218,7 +213,7 @@
     },
     {
       "group": "Responsive layout and images",
-      "name": "all nine packages are visible cards in a three-column grid on desktop",
+      "name": "all eight packages are visible cards in a three-column grid on desktop",
       "status": "pass"
     },
     {
@@ -243,7 +238,12 @@
     },
     {
       "group": "Responsive layout and images",
-      "name": "service cards share one height per row and Backdrops is a fourth service",
+      "name": "service cards share one height per row with Backdrops as the third service",
+      "status": "pass"
+    },
+    {
+      "group": "Responsive layout and images",
+      "name": "Backdrops shows From $450 and no photographer or roaming copy remains",
       "status": "pass"
     },
     {

@@ -1,7 +1,9 @@
 # Sydney EmailJS template and public configuration
 
-This is the release specification for the dedicated Sydney enquiry path. It is **not configured**
-yet: `site/assets/js/emailjs-config.js` has blank values and `liveSending: false`.
+This is the release specification for the dedicated Sydney enquiry path. The public EmailJS and
+reCAPTCHA values are configured in `site/assets/js/emailjs-config.js` with `liveSending: true`. The
+EmailJS template must still have reCAPTCHA v2 enabled with the matching secret key before the
+approved live test.
 
 Simulation is only available in the generated local preview on loopback. On a public host with
 missing or disabled settings the form disables itself and shows an unavailable message; it never
@@ -10,8 +12,7 @@ Photobooth Hire service, template or inbox.
 
 ## What the browser sends
 
-The form posts to `https://api.emailjs.com/api/v1.0/email/send` with the fields below. The
-roving photographer answer is optional and arrives as `Yes`, `No` or `Not answered`.
+The form posts to `https://api.emailjs.com/api/v1.0/email/send` with the fields below.
 
 ```json
 {
@@ -25,7 +26,6 @@ roving photographer answer is optional and arrives as `Yes`, `No` or `Not answer
     "venue": "Venue or suburb",
     "service": "Premium Photobooth",
     "package": "The Three-Hour Photo Booth",
-    "roving_photographer": "Yes",
     "message": "Event details",
     "g-recaptcha-response": "<reCAPTCHA v2 token>"
   }
@@ -76,7 +76,6 @@ Suggested body:
   <tr><td style="padding:4px 16px 4px 0"><strong>Venue or suburb</strong></td><td>{{venue}}</td></tr>
   <tr><td style="padding:4px 16px 4px 0"><strong>Service</strong></td><td>{{service}}</td></tr>
   <tr><td style="padding:4px 16px 4px 0"><strong>Package</strong></td><td>{{package}}</td></tr>
-  <tr><td style="padding:4px 16px 4px 0"><strong>Roving photographer</strong></td><td>{{roving_photographer}}</td></tr>
 </table>
 <p style="font-family:Arial,sans-serif;font-size:14px;color:#172343;margin:20px 0 6px"><strong>Message</strong></p>
 <p style="font-family:Arial,sans-serif;font-size:14px;color:#172343;white-space:pre-wrap;margin:0">{{message}}</p>
@@ -133,8 +132,7 @@ After upload and written approval, send one enquiry labelled in the message fiel
 Confirm in `photoboothsydneyhire@gmail.com`:
 
 - Subject shows the Sydney label and visitor name.
-- Name, email, event date, venue, service, package, roving photographer answer and message are intact.
-- The roving photographer answer shows `Yes`, `No` or `Not answered`.
+- Name, email, event date, venue, service, package and message are intact.
 - Reply-To is the test visitor address.
 - The EmailJS log shows one accepted send and a successful reCAPTCHA check.
 - The browser shows the live success message only after the provider accepts.

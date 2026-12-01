@@ -1,9 +1,10 @@
 # Release readiness
 
-**Updated:** 29 November 2026  
+**Updated:** 1 December 2026  
 **Target:** <https://photoboothsydneyhire.com.au/>  
-**Status:** Owner approvals received 29 November 2026. Local build is verified; production deployment
-is pending the Sydney EmailJS/reCAPTCHA credentials, Namecheap access, HTTPS and the live test.
+**Status:** Owner approvals received 29 November 2026. Local build is verified and the Sydney
+EmailJS public IDs and reCAPTCHA site key are configured. Production deployment is pending the
+EmailJS template reCAPTCHA secret, Namecheap access, HTTPS and the live test.
 
 No Namecheap account settings, DNS records, email records, files or live enquiries were changed in
 this work.
@@ -11,10 +12,10 @@ this work.
 ## Owner approvals (29 November 2026)
 
 See [APPROVALS.md](APPROVALS.md). Production upload, all 43 gallery photos plus hero/service imagery,
-the privacy notice, the approved business claims and one labelled live test are approved. The $130
-roving photographer add-on is approved **only with the Roaming Photobooth**. The designated Sydney
-inbox is `photoboothsydneyhire@gmail.com`. WordPress is rejected; the owner wants GitHub-connected
-automatic deployment to Namecheap.
+the privacy notice, the approved business claims and one labelled live test are approved. The scope
+changed on 1 December 2026 to three services, with Backdrops from $450 and no photographer offer.
+The designated Sydney inbox is `photoboothsydneyhire@gmail.com`. WordPress is rejected; the owner
+wants GitHub-connected automatic deployment to Namecheap.
 
 ## Current public domain state (read-only check)
 
@@ -32,7 +33,20 @@ Checked from this machine on 29 November 2026; the state was unchanged from 28 N
 
 The MX records must be preserved unless the client explicitly asks for an email migration.
 
-## Current review remediation (29 November 2026)
+## Scope change (1 December 2026)
+
+- Removed the Roaming Photobooth service, the Photographer W/ Instant Print package and the $130
+  add-on, including its form field, validation and email payload.
+- Backdrops is now priced **from $450**, including delivery, setup and pack-down. The client
+  confirmed delivery is automatic at that price.
+- 360 Booth keeps the existing company photos. New backdrop photos are still being produced, so
+  imagery is unchanged.
+- No photographer or roaming copy appears on the public page.
+
+## Review remediation (29 November 2026)
+
+The items below were completed before the 1 December scope change; the roving/photographer entries
+are superseded by the section above.
 
 - **Live sender contract:** both sender factories now return `{ send }`. A browser regression loads
   the production page with fake live settings, mocks reCAPTCHA and the EmailJS endpoint, and confirms
@@ -48,8 +62,8 @@ The MX records must be preserved unless the client explicitly asks for an email 
   `{{roving_photographer}}` in the payload, body, field contract and live delivery checklist.
 - **Scoped photographer add-on:** the owner confirmed $130 for the Roaming Photobooth only. The form
   states that scope and no longer advertises “any booth package”.
-- **Documentation alignment:** the frontend specification, requirements and release records now
-  describe the current Warm Frame design, four services and 43-photo gallery.
+- **Documentation alignment:** the frontend specification, requirements and release records
+  describe the current Warm Frame design, three services and 43-photo gallery.
 
 ## Earlier remediation (29 November 2026)
 
@@ -74,9 +88,9 @@ The MX records must be preserved unless the client explicitly asks for an email 
 | --- | --- | --- | --- |
 | 1 | Written production approval | Uploading, DNS changes and real test sends are explicitly gated | **Given 29 Nov 2026** |
 | 2 | Namecheap account access and hosting product | Need the exact document root and FTP/SFTP details; WordPress is rejected | **Not available** |
-| 3 | Dedicated Sydney EmailJS service and template | Live sending must not reuse the older sites’ template or inbox; the template must include `{{roving_photographer}}` | **IDs missing** |
+| 3 | Dedicated Sydney EmailJS service and template | Live sending must not reuse the older sites' template or inbox | **Public IDs configured; template reCAPTCHA check pending** |
 | 4 | Sydney inbox address | The template must have a fixed, monitored client recipient | **Confirmed: photoboothsydneyhire@gmail.com** |
-| 5 | reCAPTCHA v2 site/secret keys | The live form must require the spam check | **Missing** |
+| 5 | reCAPTCHA v2 site/secret keys | The live form must require the spam check | **Site key configured; secret key pending in EmailJS** |
 | 6 | Photo approval for Sydney reuse | All 43 gallery photos plus hero and service imagery | **Given 29 Nov 2026** |
 | 7 | Privacy notice approval | The notice beside the form before public collection | **Given 29 Nov 2026** |
 | 8 | Claim confirmations | Public liability cover, travel fee, 360 extension rate, space/power, setup wording, badges and Backdrops copy | **Given 29 Nov 2026** |
@@ -84,7 +98,7 @@ The MX records must be preserved unless the client explicitly asks for an email 
 | 10 | Backup and rollback capture | Preserve current DNS, mailbox forwarding and any hosting files before upload | **Not captured** |
 | 11 | One labelled live test enquiry | Only after a working Sydney EmailJS path and inbox | **Not sent** |
 | 12 | Actual live cache headers | Confirm JavaScript revalidation after the host applies the configuration | **Not verified** |
-| 13 | Roving photographer bundle price | $130 approved for the Roaming Photobooth only; public copy now states the scope | **Approved 29 Nov 2026** |
+| 13 | Photographer bundle price | Roaming Photobooth and the $130 add-on were removed on 1 December 2026 | **Closed** |
 | 14 | GitHub-to-Namecheap deployment | GitHub Actions FTPS workflow prepared; repository, hosting details and secrets still needed | **Not configured** |
 
 ### If the plan is WordPress-only
@@ -104,9 +118,9 @@ a subdomain/VPS, or rebuilding as a WordPress theme. That decision belongs to th
    - Namecheap email forwarding rules,
    - existing document-root files and `.htaccess` if present,
    - any current hosting settings that will change.
-4. Create the dedicated Sydney EmailJS service and template, fixed recipient, Reply-To, subject,
-   `{{roving_photographer}}`, and reCAPTCHA v2. Collect the four public values and set
-   `liveSending: true` only when the template and inbox are ready.
+4. Create the dedicated Sydney EmailJS service and template, fixed recipient, Reply-To, subject
+   and reCAPTCHA v2. Collect the four public values and set `liveSending: true` only when the
+   template and inbox are ready.
 5. Record the photo, privacy and claim approvals in [APPROVALS.md](APPROVALS.md). Keep the approved
    copy as published; do not add unapproved phone, social, review or travel claims.
 6. Upload **only the contents of `site/`** to the confirmed document root. Do not upload `docs/`,
@@ -118,7 +132,7 @@ a subdomain/VPS, or rebuilding as a WordPress theme. That decision belongs to th
    the actual JavaScript `Cache-Control` response. Confirm that changing a public config is visible
    after a reload in a browser that loaded the site before the change.
 9. Send one labelled test enquiry. Confirm it arrives at `photoboothsydneyhire@gmail.com` with the
-   expected fields, roving photographer answer, subject and visitor Reply-To. Record the result.
+   expected fields, subject and visitor Reply-To. Record the result.
 10. Keep the DNS/MX backup until the live site and email have been stable through a rollback window.
 
 ## Hosting and security notes
@@ -151,10 +165,11 @@ a subdomain/VPS, or rebuilding as a WordPress theme. That decision belongs to th
 ## Local evidence
 
 - Protected preview: `http://127.0.0.1:4173/` (generated noindex copy)
-- Browser results: `docs/verification/browser-results.json` (54/54 checks)
+- Browser results: `docs/verification/browser-results.json` (54/54 checks, 1 December 2026)
 - Unit tests: 60/60 passing, including 24/24 with `TZ=Pacific/Auckland`
+- Deployment gate: `node scripts/check-live-config.mjs` exits 0 with the configured public IDs
 - Lighthouse 13.6.0: Accessibility 100, Best Practices 100, SEO 100 on the production build
-  (`docs/verification/lighthouse.json`)
+  (`docs/verification/lighthouse.json`, 1 December 2026)
 - Design system: [DESIGN.md](../DESIGN.md) and [PRODUCT.md](../PRODUCT.md)
 - Screenshots: `docs/verification/screenshots/` including the public-host fail-closed state
 - Review report: `docs/review/implementation-review.md`
@@ -162,10 +177,10 @@ a subdomain/VPS, or rebuilding as a WordPress theme. That decision belongs to th
 - Deployment setup: `docs/DEPLOYMENT.md`
 - Detailed results: [VERIFICATION-RESULTS.md](VERIFICATION-RESULTS.md)
 
-## Photo library, badges and add-on approvals
+## Photo library, badges and pricing approvals
 
 - All 43 gallery photos, including the third-party names and places listed in `docs/CONTENT-CHECKLIST.md`, are approved for Sydney reuse as of 29 November 2026.
 - The "Best seller", "Top rated", "Basic", "Most Popular", "Best Value" and "360 experience" ribbons and badges are approved.
-- The current Backdrops wording and inclusions are approved; no price was supplied, so Backdrops remains unpriced.
-- The $130 roving photographer add-on is approved **for the Roaming Photobooth only**. The form states that scope.
-- The Sydney EmailJS template must include `{{roving_photographer}}`; the template specification and delivery checklist do. The live provider template still needs the same change.
+- Backdrops is approved from $450, including delivery, setup and pack-down.
+- The Roaming Photobooth, Photographer W/ Instant Print package and $130 add-on were removed on 1 December 2026; the EmailJS payload no longer carries `roving_photographer`.
+- New backdrop photos are still being produced; the approved existing imagery stays until they arrive.

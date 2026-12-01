@@ -12,25 +12,36 @@
 | 2 | All 43 gallery photos plus hero and service imagery, including required permissions | **Approved** |
 | 3 | Privacy notice beside the enquiry form | **Approved** |
 | 4 | Business claims listed in the approval request | **Approved**. This covers public liability, travel, 360 rate, setup/space/power, package badges and the Backdrops wording/inclusions/pricing as currently presented. |
-| 5 | $130 roving photographer add-on | **Approved for the Roving Photobooth only.** The page uses the catalogue name **Roaming Photobooth** for this service. |
+| 5 | $130 roving photographer add-on | **Approved for the Roving Photobooth only.** The page uses the catalogue name **Roaming Photobooth** for this service. **Superseded 1 December 2026 — service and add-on removed.** |
 | 6 | Sydney enquiry inbox | **photoboothsydneyhire@gmail.com** — owner-designated destination. |
 | 7 | Hosting | **Static hosting approved; WordPress explicitly rejected.** Owner wants GitHub-connected automatic deployment to Namecheap, similar to `vercel --prod`. |
+
+## Scope change (1 December 2026)
+
+The client confirmed a three-service scope, which supersedes item 5 above:
+
+- Three services only: **Premium Photobooth**, **360 Video Booth** and **Backdrops**.
+- Remove the Roaming Photobooth service and the **Photographer W/ Instant Print** package.
+- Remove the **$130 roving photographer add-on** from the enquiry form and email payload.
+- **Backdrops is priced from $450**, with delivery, setup and pack-down. The client confirmed on
+  1 December 2026 that delivery is automatic at that price.
+- The public page carries no photographer or roaming copy.
+- 360 Booth keeps the existing company photos. New backdrop photos are still being produced and
+  are not part of this change.
 
 ## What this authorises
 
 - Uploading the contents of `site/` to the approved Namecheap document root.
 - Publishing the approved gallery, hero and service photography.
 - Publishing the current privacy notice and the approved business claims.
-- Advertising the $130 roving photographer add-on **only with the Roaming Photobooth**.
-- Sending one labelled live test enquiry after the Sydney EmailJS and reCAPTCHA settings are in place.
+- Advertising Backdrop styling from $450.
+- Sending one labelled live test enquiry after the EmailJS template reCAPTCHA check is enabled and the site is deployed.
 
 ## Still required before launch
 
 These are setup inputs, not new approvals:
 
-- Sydney EmailJS service ID, template ID and public key.
-- reCAPTCHA v2 site key and secret key.
-- EmailJS template configured with the approved inbox and `{{roving_photographer}}`.
+- EmailJS template content confirmed and reCAPTCHA v2 enabled with the secret key.
 - Namecheap hosting product, FTP/SFTP host, username, password and document-root path.
 - HTTPS/canonical host and DNS/MX backup.
 - GitHub repository and the deployment secrets described in [DEPLOYMENT.md](DEPLOYMENT.md).
@@ -39,6 +50,6 @@ These are setup inputs, not new approvals:
 ## Boundaries
 
 - Do not publish phone numbers, social links, reviews or travel areas that were not part of the approved copy.
-- Do not rename the catalogue service from “Roaming Photobooth” to “Roving Photobooth” without a separate content approval.
+- The Roaming Photobooth was removed on 1 December 2026; do not reintroduce it or photographer offers without new approval.
 - Do not put the inbox password, EmailJS private key or reCAPTCHA secret in the repository or website.
 - The local preview remains loopback-only and noindex.

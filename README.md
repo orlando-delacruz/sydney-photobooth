@@ -9,8 +9,8 @@ One-page marketing site for Sydney Photobooth, built as semantic HTML, CSS and b
 ## Current status
 
 - Local build, responsive layout, keyboard behaviour, catalogue, image loading, the Warm Frame redesign and the simulated enquiry flow are complete and verified.
-- The page is **not published**. Owner approvals are recorded in [docs/APPROVALS.md](docs/APPROVALS.md). The Sydney EmailJS/reCAPTCHA credentials, Namecheap access and the live test are still outstanding.
-- Real email sending is disabled in `site/assets/js/emailjs-config.js` until those settings are confirmed. Simulation is restricted to `localhost`, loopback or a local file. A public host with missing configuration disables the form and shows an unavailable message instead of accepting details.
+- The page is **not published**. Owner approvals are recorded in [docs/APPROVALS.md](docs/APPROVALS.md). The Sydney EmailJS public IDs and reCAPTCHA site key are configured; the EmailJS template reCAPTCHA secret, Namecheap access and the live test are still outstanding.
+- Live sending is enabled in `site/assets/js/emailjs-config.js`. The local preview still writes a blank config and simulates; a public host with incomplete configuration disables the form instead of accepting details.
 - The local preview is generated into `preview/` with noindex metadata and a disallow-all robots file. The production page in `site/` stays indexable.
 - Read [docs/RELEASE-READINESS.md](docs/RELEASE-READINESS.md) before any deployment.
 

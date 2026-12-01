@@ -6,7 +6,6 @@ import {
   createSimulatedSender,
   isLocalPreviewLocation,
   packageService,
-  ROVING_SERVICE,
   sydneyTodayIso,
   validateEnquiry,
 } from './enquiry-core.js'
@@ -21,8 +20,6 @@ const captchaTarget = document.getElementById('recaptcha')
 const captchaError = document.getElementById('captcha-error')
 const packageSelect = document.getElementById('package')
 const serviceSelect = document.getElementById('service')
-const rovingField = document.getElementById('roving-field')
-const rovingNote = document.getElementById('roving-note')
 const dateInput = document.getElementById('event_date')
 const year = document.getElementById('year')
 
@@ -41,7 +38,7 @@ let captchaToken = ''
 let captchaWidgetId = null
 let captchaReady = false
 
-const errorFields = ['name', 'email', 'event_date', 'venue', 'service', 'package', 'roving_photographer', 'message', 'captcha']
+const errorFields = ['name', 'email', 'event_date', 'venue', 'service', 'package', 'message', 'captcha']
 
 function setFieldError(field, message) {
   if (field === 'captcha') {
@@ -102,26 +99,6 @@ function clearStatus() {
   formStatus.replaceChildren()
 }
 
-/**
- * The $130 add-on stays visible as a promotion. Its controls only work when
- * the Roaming Photobooth is selected, and any stale answer is cleared.
- */
-function syncRovingField() {
-  if (!rovingField || !serviceSelect) return
-
-  const available = serviceSelect.value === ROVING_SERVICE
-  const inputs = rovingField.querySelectorAll('input[name="roving_photographer"]')
-
-  rovingField.classList.toggle('is-disabled', !available)
-  inputs.forEach((input) => {
-    input.disabled = !available
-    if (!available) input.checked = false
-  })
-  if (rovingNote) rovingNote.hidden = available
-
-  if (!available) clearFieldError('roving_photographer')
-}
-
 function setSending(value) {
   sending = value
   form.setAttribute('aria-busy', value ? 'true' : 'false')
@@ -165,7 +142,6 @@ function readValues() {
     venue: data.get('venue'),
     service: data.get('service'),
     package: data.get('package'),
-    roving_photographer: data.get('roving_photographer'),
     message: data.get('message'),
   }
 }
@@ -218,7 +194,6 @@ document.querySelectorAll('[data-package], [data-service]').forEach((link) => {
       clearFieldError('package')
     }
 
-    syncRovingField()
     clearStatus()
     window.requestAnimationFrame(scrollToForm)
   })
@@ -231,10 +206,6 @@ if (packageSelect) {
       serviceSelect.value = matchingService
       clearFieldError('service')
     }
-    if (packageSelect.value === 'Photographer W/ Instant Print') {
-      serviceSelect.value = ''
-    }
-    syncRovingField()
     clearFieldError('package')
   })
 }
@@ -249,12 +220,9 @@ if (serviceSelect) {
       packageSelect.value = ''
       clearFieldError('package')
     }
-    syncRovingField()
     clearFieldError('service')
   })
 }
-
-syncRovingField()
 
 form.querySelectorAll('input, select, textarea').forEach((field) => {
   const eventName = field.tagName === 'SELECT' || field.type === 'date' ? 'change' : 'input'
@@ -440,7 +408,6 @@ form.addEventListener('submit', async (event) => {
     }
 
     form.reset()
-    syncRovingField()
     clearAllErrors()
     if (live) resetCaptcha()
   } catch (error) {

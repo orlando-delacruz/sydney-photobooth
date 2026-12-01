@@ -24,7 +24,6 @@ const EXPECTED_PACKAGES = [
   ['The 360 Video Booth — 3 Hours', '3 hours', '$450', 'total'],
   ['The 360 Video Booth — 4 Hours', '4 hours', '$600', 'total'],
   ['The 360 Video Booth — 5 Hours', '5 hours', '$750', 'total'],
-  ['Photographer W/ Instant Print', '1 hour', '$200', 'per hour'],
 ]
 
 test('the first process step is labelled Book Now', () => {
@@ -40,26 +39,27 @@ test('the page has one H1 and the required section landmarks', () => {
   assert.doesNotMatch(html, /group-number/)
 })
 
-test('four services appear with distinct names', () => {
-  for (const name of ['Premium Photobooth', 'Roaming Photobooth', '360 Video Booth', 'Backdrops']) {
+test('three services appear with distinct names', () => {
+  for (const name of ['Premium Photobooth', '360 Video Booth', 'Backdrops']) {
     assert.match(visible, new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
   }
+  assert.doesNotMatch(visible, /roaming|photographer/i)
 })
 
-test('nine package rows match the Shot and Prints catalogue', () => {
+test('eight package rows match the Shot and Prints catalogue', () => {
   const rows = [
     ...html.matchAll(
       /<article class="package-row[^"]*"[^>]*>[\s\S]*?<p class="package-duration"><span>Duration<\/span>([^<]+)<\/p>[\s\S]*?<h3>([^<]+)<\/h3>[\s\S]*?<p class="package-price"><span>([^<]+)<\/span> ([^<]+)<\/p>/g
     ),
   ].map((match) => [match[2].trim(), match[1].trim(), match[3].trim(), match[4].trim()])
 
-  assert.equal(rows.length, 9)
+  assert.equal(rows.length, 8)
   assert.deepEqual(rows, EXPECTED_PACKAGES)
 })
 
-test('every package action carries the exact package name and a service where one exists', () => {
+test('every package action carries the exact package name and its service', () => {
   const actions = [...html.matchAll(/<a class="package-action"[^>]*data-package="([^"]+)"(?: data-service="([^"]*)")?[^>]*>/g)]
-  assert.equal(actions.length, 9)
+  assert.equal(actions.length, 8)
   const names = actions.map((match) => match[1])
   assert.deepEqual(names, EXPECTED_PACKAGES.map(([name]) => name))
   assert.equal(actions.filter((match) => match[2]).length, 8)
@@ -91,16 +91,9 @@ function inclusionItems(source, className) {
   )
 }
 
-test('package inclusion groups keep booth, 360 and photographer features distinct', () => {
+test('package inclusion groups keep booth and 360 features distinct', () => {
   const booth = inclusionItems(chunk('packages-booth', 'packages-360'), 'check-list check-list--grid')
-  const threeSixty = inclusionItems(
-    chunk('packages-360', 'packages-photographer'),
-    'check-list check-list--grid'
-  )
-  const photographer = inclusionItems(
-    chunk('packages-photographer', null),
-    'check-list check-list--grid'
-  )
+  const threeSixty = inclusionItems(chunk('packages-360', null), 'check-list check-list--grid')
 
   assert.deepEqual(booth, [
     'Professional setup and styling',
@@ -123,35 +116,22 @@ test('package inclusion groups keep booth, 360 and photographer features distinc
     'Professional setup and pack-down',
     'Public liability insured',
   ])
-  assert.deepEqual(photographer, [
-    'One professional roving photographer with an assistant',
-    'Unlimited shots with one print per session',
-    'Personalised photo layout',
-    'Polaroid-style, high-quality prints',
-    'Customised layout design',
-    'Online gallery for all photos',
-    'Soft copies sent via WeTransfer or Google Drive',
-    'Travel fee may apply depending on your venue',
-  ])
-
   assert.ok(booth.includes('Instant photo printing and digital sharing'))
   assert.ok(!booth.includes('360 slow-motion video capture'))
   assert.ok(!threeSixty.includes('Instant photo printing and digital sharing'))
-  assert.ok(!photographer.includes('Public liability insured'))
 })
 
 test('service inclusion lists remain distinct', () => {
-  const premium = inclusionItems(chunk('service-premium', 'service-roaming'), 'check-list')
-  const roaming = inclusionItems(chunk('service-roaming', 'service-360'), 'check-list')
-  const threeSixty = inclusionItems(chunk('service-360', null), 'check-list')
+  const premium = inclusionItems(chunk('service-premium', 'service-360'), 'check-list')
+  const threeSixty = inclusionItems(chunk('service-360', 'service-backdrops'), 'check-list')
+  const backdrops = inclusionItems(chunk('service-backdrops', null), 'check-list')
 
   assert.equal(premium.length, 8)
-  assert.equal(roaming.length, 4)
   assert.equal(threeSixty.length, 7)
   assert.ok(premium.includes('Instant photo printing and digital sharing'))
-  assert.ok(!roaming.includes('Instant photo printing and digital sharing'))
   assert.ok(threeSixty.includes('Instant digital sharing via QR code'))
   assert.ok(!threeSixty.includes('Instant photo printing and digital sharing'))
+  assert.ok(backdrops.includes('Delivery, setup and pack-down'))
 })
 
 test('section links all resolve to page IDs', () => {
@@ -180,7 +160,7 @@ test('local images and asset references exist', () => {
 
 test('all raster images have dimensions, lazy-loading below the fold and useful alt text', () => {
   const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0])
-  assert.equal(images.length, 61)
+  assert.equal(images.length, 59)
   for (const image of images) {
     assert.match(image, /alt="[^"]+"/)
     assert.match(image, /width="\d+"/)
@@ -201,12 +181,13 @@ test('the production robots file and sitemap point at the Sydney domain', () => 
 test('metadata identifies Sydney and the intended domain', () => {
   assert.match(html, /<title>[^<]*Sydney[^<]*<\/title>/)
   assert.match(html, /<meta\s+name="description"\s+content="[^"]*Sydney[^"]*"/i)
+  assert.match(html, /<meta\s+name="twitter:description"\s+content="[^"]*backdrop styling[^"]*"/i)
   assert.match(html, /<meta name="robots" content="index, follow" \/>/)
   assert.match(html, /rel="canonical" href="https:\/\/photoboothsydneyhire\.com\.au\/"/)
   assert.match(html, /property="og:image" content="https:\/\/photoboothsydneyhire\.com\.au\/assets\/img\/og-sydney-photobooth\.jpg"/)
 })
 
-test('the package introduction does not promise booth setup with the photographer', () => {
+test('the package introduction scopes setup to booth and 360 packages', () => {
   assert.doesNotMatch(visible, /every package includes setup, styling and pack-down/i)
   assert.match(visible, /Photo booth and 360 packages include setup, styling and pack-down/i)
 })
@@ -234,7 +215,7 @@ test('no older-brand, Melbourne or unverified contact claims are published', () 
 })
 
 test('the enquiry form uses the agreed field names and a non-URL submission method', () => {
-  for (const name of ['name', 'email', 'event_date', 'venue', 'service', 'package', 'roving_photographer', 'message']) {
+  for (const name of ['name', 'email', 'event_date', 'venue', 'service', 'package', 'message']) {
     assert.match(html, new RegExp(`name="${name}"`))
   }
   assert.match(html, /<form id="enquiry-form"[^>]*method="post"[^>]*novalidate/)
@@ -242,13 +223,13 @@ test('the enquiry form uses the agreed field names and a non-URL submission meth
   assert.match(html, /id="recaptcha"/)
 })
 
-test('live EmailJS values stay blank until the Sydney settings are confirmed', () => {
+test('live EmailJS and reCAPTCHA settings are configured', () => {
   const config = readFileSync(join(site, 'assets/js/emailjs-config.js'), 'utf8')
-  assert.match(config, /serviceId: ''/)
-  assert.match(config, /templateId: ''/)
-  assert.match(config, /publicKey: ''/)
-  assert.match(config, /recaptchaSiteKey: ''/)
-  assert.match(config, /liveSending: false/)
+  assert.match(config, /serviceId: 'service_[^']+'/)
+  assert.match(config, /templateId: 'template_[^']+'/)
+  assert.match(config, /publicKey: '[^']+'/)
+  assert.match(config, /recaptchaSiteKey: '6L[^']+'/)
+  assert.match(config, /liveSending: true/)
 })
 
 test('publishable text files contain no Melbourne reference', () => {
@@ -308,27 +289,21 @@ test('photos open in a lightbox and every button carries an icon', () => {
   const controls = [...html.matchAll(/<(a|button|summary)\b[^>]*class="[^"]*\bbutton\b[^"]*"[^>]*>[\s\S]*?<\/\1>/g)]
   assert.ok(controls.length >= 10)
   for (const [control] of controls) assert.match(control, /<svg\b/, control.slice(0, 120))
-  assert.equal((html.match(/<article class="package-row/g) || []).length, 9)
+  assert.equal((html.match(/<article class="package-row/g) || []).length, 8)
   const notFound = readFileSync(join(site, '404.html'), 'utf8')
   assert.match(notFound, /class="button[^"]*"[^>]*>[^<]*<svg/)
 })
 
-test('the $130 roving photographer add-on is always visible but limited to the Roaming Photobooth', () => {
-  assert.match(html, /\$130/)
-  assert.match(visible, /Must-try roving photographer add-on/i)
-  assert.match(visible, /Roaming Photobooth only/i)
-  assert.doesNotMatch(visible, /any booth package|special bundle price/i)
-  assert.match(html, /id="roving-field"/)
-  assert.doesNotMatch(html, /id="roving-field"[^>]*hidden/)
-  assert.match(html, /id="roving-note"/)
-  assert.match(html, /name="roving_photographer"[^>]*disabled/)
-  assert.match(visible, /roving photographer/i)
+test('Backdrops is priced from $450 and the photographer offer is gone', () => {
+  const backdrops = chunk('service-backdrops', null)
+  assert.match(backdrops, /From \$450/)
+  assert.doesNotMatch(visible, /roaming|photographer|roving|\$130/i)
+  assert.doesNotMatch(html, /roving-field|roving_photographer/)
 })
 
-test('the documented EmailJS template includes the roving photographer answer', () => {
+test('the documented EmailJS template no longer carries the photographer answer', () => {
   const template = readFileSync(join(process.cwd(), 'docs', 'EMAILJS-TEMPLATE.md'), 'utf8')
-  assert.match(template, /"roving_photographer"/)
-  assert.match(template, /\{\{roving_photographer\}\}/)
+  assert.doesNotMatch(template, /roving_photographer/)
 })
 
 test('primary docs describe the current design and photo scope', () => {
@@ -336,7 +311,7 @@ test('primary docs describe the current design and photo scope', () => {
   const requirements = readFileSync(join(process.cwd(), 'docs', 'REQUIREMENTS.md'), 'utf8')
   const release = readFileSync(join(process.cwd(), 'docs', 'RELEASE-READINESS.md'), 'utf8')
   assert.match(frontend, /Warm Frame/)
-  assert.match(requirements, /[Ff]our services/)
+  assert.match(requirements, /[Tt]hree services/)
   assert.match(release, /43/)
 })
 

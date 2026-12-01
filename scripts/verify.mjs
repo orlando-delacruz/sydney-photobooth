@@ -296,7 +296,6 @@ await check('all package rows carry the exact catalogue name, duration, price an
     ['The 360 Video Booth — 3 Hours', '3 hours', '$450', 'total'],
     ['The 360 Video Booth — 4 Hours', '4 hours', '$600', 'total'],
     ['The 360 Video Booth — 5 Hours', '5 hours', '$750', 'total'],
-    ['Photographer W/ Instant Print', '1 hour', '$200', 'per hour'],
   ]
   const rows = await page.locator('.package-row').evaluateAll((elements) =>
     elements.map((row) => ({
@@ -307,7 +306,7 @@ await check('all package rows carry the exact catalogue name, duration, price an
       unit: row.querySelector('.package-price')?.textContent.replace(row.querySelector('.package-price span')?.textContent, '').trim(),
     }))
   )
-  assert.equal(rows.length, 9)
+  assert.equal(rows.length, 8)
   assert.deepEqual(
     rows.map((row) => [row.name, row.duration, row.price, row.unit]),
     expected
@@ -329,7 +328,6 @@ await check('every package action preselects its package and matching service', 
     ['The 360 Video Booth — 3 Hours', '360 Video Booth'],
     ['The 360 Video Booth — 4 Hours', '360 Video Booth'],
     ['The 360 Video Booth — 5 Hours', '360 Video Booth'],
-    ['Photographer W/ Instant Print', ''],
   ]
   for (const [packageName, serviceName] of cases) {
     await open(page)
@@ -384,8 +382,7 @@ await check('a configured live form sends exactly one EmailJS request and shows 
   })
   await livePage.goto(base, { waitUntil: 'networkidle' })
   await fillValid(livePage, { name: 'Alex Live', email: 'alex@example.com' })
-  await livePage.selectOption('#service', 'Roaming Photobooth')
-  await livePage.locator('input[name="roving_photographer"][value="Yes"]').check({ force: true })
+  await livePage.selectOption('#service', 'Premium Photobooth')
   await livePage.click('#enquiry-submit')
   await livePage.waitForSelector('.form-status.is-success, .form-status.is-error')
   const status = await text(livePage, '#form-status')
@@ -393,7 +390,7 @@ await check('a configured live form sends exactly one EmailJS request and shows 
   assert.equal(calls.length, 1)
   assert.equal(calls[0].service_id, 'service_test')
   assert.equal(calls[0].template_id, 'template_test')
-  assert.equal(calls[0].template_params.roving_photographer, 'Yes')
+  assert.equal('roving_photographer' in calls[0].template_params, false)
   await liveContext.close()
 })
 
@@ -599,49 +596,6 @@ await check('a package action works from the keyboard and lands on the form', as
   assert.equal(await page.evaluate(() => location.hash), '#enquiry')
   assert.equal(await page.inputValue('#package'), 'The Four Hours Photobooth')
   assert.equal(await page.inputValue('#service'), 'Premium Photobooth')
-})
-
-await check('the $130 roving photographer option is limited to the Roaming Photobooth', async () => {
-  await open(page, '?sim=success')
-  const field = page.locator('#roving-field')
-  const yes = page.locator('input[name="roving_photographer"][value="Yes"]')
-  const no = page.locator('input[name="roving_photographer"][value="No"]')
-  assert.equal(await field.isVisible(), true, 'always visible')
-  assert.equal(await yes.isDisabled(), true, 'disabled without a service')
-  assert.equal(await no.isDisabled(), true, 'disabled without a service')
-  assert.match(await text(page, '#roving-note'), /Select Roaming Photobooth/)
-
-  await page.selectOption('#service', 'Roaming Photobooth')
-  assert.equal(await field.isVisible(), true, 'still visible for the Roaming Photobooth')
-  assert.equal(await yes.isDisabled(), false, 'enabled for the Roaming Photobooth')
-  assert.equal(await no.isDisabled(), false, 'enabled for the Roaming Photobooth')
-  assert.equal(await page.locator('#roving-note').isVisible(), false, 'hint hidden when available')
-  assert.match(await text(page, '#roving-field legend'), /Must-try/)
-  assert.match(await text(page, '#roving-field legend'), /\$130/)
-  assert.match(await text(page, '#roving-field .choice-text'), /Roaming Photobooth only/)
-  await yes.check({ force: true })
-  await no.check({ force: true })
-  assert.equal(await yes.isChecked(), false)
-  assert.equal(await no.isChecked(), true)
-  const pill = await page.locator('#roving-field .choice').first().evaluate((el) => el.getBoundingClientRect().height)
-  assert.ok(pill >= 44, `pill height ${pill}`)
-
-  await page.selectOption('#service', 'Premium Photobooth')
-  assert.equal(await field.isVisible(), true, 'still visible for another service')
-  assert.equal(await yes.isDisabled(), true, 'disabled for another service')
-  assert.equal(await page.locator('input[name="roving_photographer"]:checked').count(), 0, 'cleared when disabled')
-  assert.match(await text(page, '#roving-note'), /Select Roaming Photobooth/)
-
-  await page.selectOption('#service', 'Roaming Photobooth')
-  await fillValid(page)
-  await yes.check({ force: true })
-  await page.click('#enquiry-submit')
-  await page.waitForSelector('.form-status.is-success')
-  await waitForIdleSubmit(page)
-  assert.equal(await field.isVisible(), true, 'still visible after the form resets')
-  assert.equal(await yes.isDisabled(), true, 'disabled after the form resets')
-  assert.equal(await page.locator('input[name="roving_photographer"]:checked').count(), 0, 'cleared after success')
-  assert.match(await text(page, '#roving-note'), /Select Roaming Photobooth/)
 })
 
 await check('every form control has an associated label', async () => {
@@ -992,7 +946,7 @@ await check('reduced motion and no JS show every element immediately', async () 
   await noJsContext.close()
 })
 
-await check('all nine packages are visible cards in a three-column grid on desktop', async () => {
+await check('all eight packages are visible cards in a three-column grid on desktop', async () => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto(base, { waitUntil: 'networkidle' })
   const cards = await page.locator('.package-row').evaluateAll((els) =>
@@ -1001,18 +955,18 @@ await check('all nine packages are visible cards in a three-column grid on deskt
       return { w: Math.round(box.width), left: Math.round(box.left), visible: box.width > 200 && box.height > 300 && getComputedStyle(el).visibility === 'visible' }
     })
   )
-  assert.equal(cards.length, 9)
+  assert.equal(cards.length, 8)
   assert.ok(cards.every((card) => card.visible))
   assert.equal(new Set(cards.map((card) => card.left)).size, 3, 'three columns')
-  assert.equal(await page.locator('.package-ribbon').count(), 9)
+  assert.equal(await page.locator('.package-ribbon').count(), 8)
   const badges = await page.locator('.package-badge').allInnerTexts()
-  assert.deepEqual(badges, ['Basic', 'Most Popular', 'Best Value', 'Best Value', '360 experience', 'Best Value', 'Best Value', 'Best Value', 'Most Popular'])
+  assert.deepEqual(badges, ['Basic', 'Most Popular', 'Best Value', 'Best Value', '360 experience', 'Best Value', 'Best Value', 'Best Value'])
 })
 
 await check('on mobile the package cards and gallery scroll in snap strips with a position indicator', async () => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(base, { waitUntil: 'networkidle' })
-  for (const [id, metaId, total] of [['package-strip', 'package-meta', 9], ['gallery-strip', 'gallery-meta', 43]]) {
+  for (const [id, metaId, total] of [['package-strip', 'package-meta', 8], ['gallery-strip', 'gallery-meta', 43]]) {
     const strip = await page.locator('#' + id).evaluate((el) => ({ overflow: getComputedStyle(el).overflowX, scroll: el.scrollWidth, client: el.clientWidth, snap: getComputedStyle(el).scrollSnapType }))
     assert.equal(strip.overflow, 'auto')
     assert.ok(strip.scroll > strip.client * 2, id + ' should scroll: ' + strip.scroll + ' vs ' + strip.client)
@@ -1079,14 +1033,14 @@ await check('every button carries an icon', async () => {
   assert.deepEqual(bare, [])
 })
 
-await check('service cards share one height per row and Backdrops is a fourth service', async () => {
-  for (const [width, columns] of [[1440, 4], [768, 2]]) {
+await check('service cards share one height per row with Backdrops as the third service', async () => {
+  for (const [width, columns] of [[1440, 3], [768, 2]]) {
     await page.setViewportSize({ width, height: 1000 })
     await page.goto(base, { waitUntil: 'networkidle' })
     const cards = await page.locator('.service-card').evaluateAll((els) =>
       els.map((el) => ({ h: Math.round(el.getBoundingClientRect().height), left: Math.round(el.getBoundingClientRect().left), top: Math.round(el.getBoundingClientRect().top) }))
     )
-    assert.equal(cards.length, 4)
+    assert.equal(cards.length, 3)
     assert.equal(new Set(cards.map((card) => card.left)).size, columns, `${columns} columns at ${width}px`)
     const rows = {}
     for (const card of cards) (rows[card.top] ||= []).push(card.h)
@@ -1095,6 +1049,18 @@ await check('service cards share one height per row and Backdrops is a fourth se
     }
   }
   assert.match(await page.locator('#service-backdrops h3').innerText(), /Backdrops/)
+})
+
+await check('Backdrops shows From $450 and no photographer or roaming copy remains', async () => {
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto(base, { waitUntil: 'networkidle' })
+  assert.match(await text(page, '#service-backdrops .service-price'), /From \$450/)
+  const body = await page.locator('body').innerText()
+  assert.doesNotMatch(body, /photographer|roaming|roving|\$130/i)
+  const services = await page.locator('#service option').evaluateAll((options) =>
+    options.map((option) => option.value).filter(Boolean)
+  )
+  assert.deepEqual(services, ['Premium Photobooth', '360 Video Booth', 'Backdrops'])
 })
 
 await check('the Backdrops enquiry button pre-selects the service in the form', async () => {
@@ -1144,7 +1110,7 @@ await check('the footer has a CTA band, grouped navigation and no overflow at 32
   assert.equal(info.band, true)
   assert.deepEqual(info.groups, ['Explore', 'Services', 'Get in touch'])
   assert.equal(info.explore, 7)
-  assert.equal(info.services, 4)
+  assert.equal(info.services, 3)
   assert.equal(info.smallTargets, 0)
   assert.ok(info.sw <= info.cw + 1, `footer overflow ${info.sw} > ${info.cw}`)
 })

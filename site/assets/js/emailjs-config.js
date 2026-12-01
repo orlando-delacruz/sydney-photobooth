@@ -5,22 +5,16 @@
  * the reCAPTCHA v2 site key. Never add an EmailJS private key, SMTP password,
  * CAPTCHA secret or inbox password to this file.
  *
- * The Sydney EmailJS service, template and inbox are not confirmed yet, so
- * liveSending stays false and the form uses its simulated sender. Do not reuse
- * the older websites' service, template or inbox as a fallback.
- *
- * To enable live sending after the Sydney account, template, recipient and
- * reCAPTCHA key are confirmed and production is approved:
- *   1. Fill all four public values below.
- *   2. Set liveSending to true.
- *   3. Run the live verification in docs/VERIFICATION.md.
+ * The Sydney public settings are configured below. The EmailJS template must
+ * still have reCAPTCHA v2 enabled with the matching secret key before the
+ * approved live test.
  */
 export const EMAILJS = {
-  serviceId: '',
-  templateId: '',
-  publicKey: '',
-  recaptchaSiteKey: '',
-  liveSending: false,
+  serviceId: 'service_qtebtga',
+  templateId: 'template_pkexl8s',
+  publicKey: '4aML82bg9JkrVUP1d',
+  recaptchaSiteKey: '6LeDGTsuAAAAAE8EGHmjrWJbSEfhrSs4LaCCu0nM',
+  liveSending: true,
 }
 
 export function isLiveEmailJsConfigured(config = EMAILJS) {

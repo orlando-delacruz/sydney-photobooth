@@ -2,8 +2,8 @@
 
 ## Product
 
-Sydney Photobooth is a single-page landing site for a Sydney photo booth, roaming booth and
-360 video booth hire business. The page helps event organisers compare four services and nine
+Sydney Photobooth is a single-page landing site for a Sydney photo booth, 360 video booth and
+backdrop styling business. The page helps event organisers compare three services and eight
 published packages, see real event photography, and send an availability or quote enquiry.
 
 **Intended domain:** <https://photoboothsydneyhire.com.au/>  
@@ -21,9 +21,11 @@ private celebrations. They need to answer three questions quickly:
 
 ## Product truth
 
-- Four services: **Premium Photobooth**, **Roaming Photobooth**, **360 Video Booth** and **Backdrops** (added at the client's request; copy drafted from the backdrop photos, no price, pending client confirmation).
-- Nine packages across photo booth hire, 360 video and instant-print photography. Names, durations,
-  prices, units and inclusions come from the client's Shot and Prints catalogue. See
+- Three services: **Premium Photobooth**, **360 Video Booth** and **Backdrops** (from $450,
+  including delivery, setup and pack-down).
+- Eight packages across photo booth hire and 360 video. Names, durations, prices, units and
+  inclusions come from the client's catalogue. The Roaming Photobooth, Photographer W/ Instant
+  Print package and $130 add-on were removed on 1 December 2026. See
   [docs/CONTENT-CHECKLIST.md](docs/CONTENT-CHECKLIST.md).
 - The page is one scrolling document with section links. There is no booking engine, payment flow or
   client dashboard.
@@ -44,7 +46,7 @@ private celebrations. They need to answer three questions quickly:
 
 ## Success
 
-A visitor can understand the four services, compare packages without hunting, see credible event
+A visitor can understand the three services, compare packages without hunting, see credible event
 photography, and reach a usable enquiry form from any relevant CTA. The page must remain fast,
 keyboard accessible and readable on a 320 px screen.
 

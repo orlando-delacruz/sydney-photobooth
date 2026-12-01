@@ -7,7 +7,7 @@ production access and approval. Record the environment, date, and actual result 
 | Check | Expected result | Requirement |
 | --- | --- | --- |
 | Public page and navigation | One indexable production page at `/`; the generated local preview is noindex. All section links, package actions, and assets resolve. | R1, R4 |
-| Catalogue audit | Four matching services and nine priced packages. Every name, price, unit, duration, and inclusion matches the source; Backdrops remains unpriced pending confirmation. | R2 |
+| Catalogue audit | Three matching services and eight priced packages. Every name, price, unit, duration, and inclusion matches the source; Backdrops starts at $450. | R2 |
 | Branding and content audit | Sydney copy, approved photos, accurate captions, and verified claims. Search visible copy and metadata for leftover older-brand and Melbourne references. | R3 |
 | Layout | At 320 px, a typical phone size, tablet size, and desktop size, text and controls fit without horizontal page scrolling. | R5 |
 | Visual system and readability | Warm Frame tokens, type scale, CTA family, gallery and native mobile disclosure are applied; body copy is at least 16 px and functional labels at least 12 px. | R3, R5 |

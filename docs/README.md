@@ -1,8 +1,9 @@
 # Sydney Photobooth project specification
 
 **Status:** Local implementation complete and verified, including remediation of the whole-codebase
-review findings and the approved Warm Frame redesign. Owner approvals are recorded in
-[APPROVALS.md](APPROVALS.md). Deployment is pending the Sydney EmailJS/reCAPTCHA credentials,
+review findings and the approved Warm Frame redesign. The scope is now three services (1 December
+2026). Owner approvals are recorded in
+[APPROVALS.md](APPROVALS.md). Deployment is pending the EmailJS template reCAPTCHA secret,
 Namecheap access and the live test. See [Release readiness](RELEASE-READINESS.md) and
 [Deployment](DEPLOYMENT.md).
 
