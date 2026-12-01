@@ -2,12 +2,22 @@
 
 **Updated:** 1 December 2026  
 **Target:** <https://photoboothsydneyhire.com.au/>  
-**Status:** Owner approvals received 29 November 2026. Local build is verified and the Sydney
-EmailJS public IDs and reCAPTCHA site key are configured. Production deployment is pending the
-EmailJS template reCAPTCHA secret, Namecheap access, HTTPS and the live test.
+**Status:** Deployed on 1 December 2026 at <http://photoboothsydneyhire.com.au/>. The live enquiry
+form accepted one labelled test submission through EmailJS and reCAPTCHA. The Namecheap SSL
+certificate is still pending, so HTTPS and the final inbox confirmation remain.
 
-No Namecheap account settings, DNS records, email records, files or live enquiries were changed in
-this work.
+On 1 December 2026 the site was uploaded over FTPS, the `@` and `www` DNS records were pointed at the
+Namecheap hosting server, a dedicated FTP account and four GitHub Actions secrets were created, and
+one live test enquiry was submitted. MX/email-forwarding records were not changed.
+
+## Live deployment (1 December 2026)
+
+- **Live URL:** <http://photoboothsydneyhire.com.au/> (HTTPS pending certificate).
+- **Deployment:** GitHub Actions run `46578374701` passed the live-config gate and FTPS upload.
+- **DNS:** `@` A record points to `162.0.235.4`; `www` CNAME points to the apex. MX/email forwarding unchanged.
+- **FTP:** dedicated `sydney-deploy` account restricted to `public_html`; four GitHub Actions secrets added.
+- **Live test:** one labelled enquiry was submitted to the live form; EmailJS/reCAPTCHA accepted it and the page showed “Enquiry sent.” Inbox delivery and Reply-To still need confirmation.
+- **Pending:** Namecheap Standard SSL is still being verified; enable Force HTTPS after it installs.
 
 ## Owner approvals (29 November 2026)
 
@@ -87,19 +97,19 @@ are superseded by the section above.
 | # | Blocker | Why it matters | Status |
 | --- | --- | --- | --- |
 | 1 | Written production approval | Uploading, DNS changes and real test sends are explicitly gated | **Given 29 Nov 2026** |
-| 2 | Namecheap account access and hosting product | Need the exact document root and FTP/SFTP details; WordPress is rejected | **Not available** |
-| 3 | Dedicated Sydney EmailJS service and template | Live sending must not reuse the older sites' template or inbox | **Public IDs configured; template reCAPTCHA check pending** |
+| 2 | Namecheap account access and hosting product | Need the exact document root and FTP/SFTP details; WordPress is rejected | **Configured: `public_html` on server292** |
+| 3 | Dedicated Sydney EmailJS service and template | Live sending must not reuse the older sites' template or inbox | **Configured; live test accepted** |
 | 4 | Sydney inbox address | The template must have a fixed, monitored client recipient | **Confirmed: photoboothsydneyhire@gmail.com** |
-| 5 | reCAPTCHA v2 site/secret keys | The live form must require the spam check | **Site key configured; secret key pending in EmailJS** |
+| 5 | reCAPTCHA v2 site/secret keys | The live form must require the spam check | **Configured; live test accepted** |
 | 6 | Photo approval for Sydney reuse | All 43 gallery photos plus hero and service imagery | **Given 29 Nov 2026** |
 | 7 | Privacy notice approval | The notice beside the form before public collection | **Given 29 Nov 2026** |
 | 8 | Claim confirmations | Public liability cover, travel fee, 360 extension rate, space/power, setup wording, badges and Backdrops copy | **Given 29 Nov 2026** |
-| 9 | HTTPS and canonical host | No HTTPS response today; decide apex vs `www` and install a certificate | **Not configured** |
-| 10 | Backup and rollback capture | Preserve current DNS, mailbox forwarding and any hosting files before upload | **Not captured** |
-| 11 | One labelled live test enquiry | Only after a working Sydney EmailJS path and inbox | **Not sent** |
+| 9 | HTTPS and canonical host | No HTTPS response today; decide apex vs `www` and install a certificate | **Certificate pending at Namecheap; HTTP live** |
+| 10 | Backup and rollback capture | Preserve current DNS, mailbox forwarding and any hosting files before upload | **DNS/MX recorded; no file backup** |
+| 11 | One labelled live test enquiry | Only after a working Sydney EmailJS path and inbox | **Submitted 1 Dec 2026; form success; inbox confirmation pending** |
 | 12 | Actual live cache headers | Confirm JavaScript revalidation after the host applies the configuration | **Not verified** |
 | 13 | Photographer bundle price | Roaming Photobooth and the $130 add-on were removed on 1 December 2026 | **Closed** |
-| 14 | GitHub-to-Namecheap deployment | GitHub Actions FTPS workflow prepared; repository, hosting details and secrets still needed | **Not configured** |
+| 14 | GitHub-to-Namecheap deployment | GitHub Actions FTPS workflow prepared; repository, hosting details and secrets still needed | **Configured; run 46578374701 passed** |
 
 ### If the plan is WordPress-only
 

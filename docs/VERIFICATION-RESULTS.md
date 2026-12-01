@@ -133,3 +133,14 @@ node scripts/verify.mjs
 The regenerated evidence is in `docs/verification/browser-results.json`,
 `lighthouse.json` and `lighthouse.html`. The three-service scope, eight package cards, Backdrops
 “From $450” and the absence of photographer/roaming copy were checked in the browser suite.
+
+## Live deployment (1 December 2026)
+
+- **URL:** <http://photoboothsydneyhire.com.au/>.
+- **GitHub Actions:** run `46578374701` completed; the live-config gate and FTPS upload passed.
+- **Live page:** returned HTTP 200 with the three services, eight packages and Backdrops “From $450”.
+- **Live form:** reCAPTCHA v2 and the EmailJS configuration loaded; one labelled test enquiry
+  (`TEST — Sydney Photobooth website verification`) was submitted and the page returned
+  **“Enquiry sent.”**
+- **Pending verification:** inbox receipt/Reply-To, HTTPS certificate installation, Force HTTPS,
+  canonical redirects, live cache headers and cross-browser checks.
