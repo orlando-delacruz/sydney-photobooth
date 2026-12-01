@@ -21,7 +21,7 @@ records were not changed.
 - **FTP:** dedicated `sydney-deploy` account restricted to `public_html`; four GitHub Actions secrets added.
 - **TLS:** Namecheap Standard SSL installed; certificate covers apex and `www`.
 - **HTTPS/canonical:** HTTP redirects to HTTPS; `www` and `/index.html` redirect to the apex. `http://www` still takes two hops because LiteSpeed applies a same-host HTTPS redirect before `.htaccess`; cPanel reports Force HTTPS Off, so the extra hop is not exposed as a toggle. JavaScript revalidates (`Cache-Control: no-cache, must-revalidate`).
-- **Live test:** one labelled enquiry was submitted to the live form; EmailJS/reCAPTCHA accepted it and the page showed “Enquiry sent.” Inbox delivery and Reply-To still need confirmation.
+- **Live test:** one labelled enquiry was submitted to the live form; EmailJS/reCAPTCHA accepted it and the page showed “Enquiry sent.” The test email arrived at the Sydney inbox on 1 December 2026 with the expected fields and EmailJS footer. The Reply-To header still needs confirmation.
 
 ## Owner approvals (29 November 2026)
 

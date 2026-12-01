@@ -145,7 +145,8 @@ The regenerated evidence is in `docs/verification/browser-results.json`,
 - **HTTPS:** Namecheap Standard SSL installed; apex and `www` return HTTP 200 over TLS.
 - **Redirects:** HTTP → HTTPS and `www` → apex both return 301.
 - **Cache:** `emailjs-config.js` returns `Cache-Control: no-cache, must-revalidate`.
-- **Pending verification:** inbox receipt/Reply-To and cross-browser checks.
+- **Inbox receipt:** confirmed 1 December 2026 at 13:06. The test email “Sydney Photobooth enquiry — Website Test” arrived at the Sydney inbox with the expected name, email, event date, venue, service, package and message, plus the EmailJS footer.
+- **Pending verification:** Reply-To header and cross-browser checks.
 
 ## SEO remediation (1 December 2026)
 
