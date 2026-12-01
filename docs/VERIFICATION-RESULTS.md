@@ -125,7 +125,7 @@ node scripts/verify.mjs
 
 | Suite | Result |
 | --- | --- |
-| Node catalogue / validation / date / preview / deployment / send seam | **60 passed, 0 failed** |
+| Node catalogue / validation / date / SEO / preview / deployment / send seam | **63 passed, 0 failed** |
 | Auckland time-zone enquiry suite (`TZ=Pacific/Auckland`) | **24 passed, 0 failed** |
 | Browser checks (`scripts/verify.mjs`) against the protected preview | **54 passed, 0 failed** |
 | Lighthouse 13.6.0 (production build, mobile) | Accessibility 100, Best Practices 100, SEO 100, zero contrast failures |
@@ -136,7 +136,7 @@ The regenerated evidence is in `docs/verification/browser-results.json`,
 
 ## Live deployment (1 December 2026)
 
-- **URL:** <http://photoboothsydneyhire.com.au/>.
+- **URL:** <https://photoboothsydneyhire.com.au/>.
 - **GitHub Actions:** run `46578374701` completed; the live-config gate and FTPS upload passed.
 - **Live page:** returned HTTP 200 with the three services, eight packages and Backdrops “From $450”.
 - **Live form:** reCAPTCHA v2 and the EmailJS configuration loaded; one labelled test enquiry
@@ -146,3 +146,11 @@ The regenerated evidence is in `docs/verification/browser-results.json`,
 - **Redirects:** HTTP → HTTPS and `www` → apex both return 301.
 - **Cache:** `emailjs-config.js` returns `Cache-Control: no-cache, must-revalidate`.
 - **Pending verification:** inbox receipt/Reply-To and cross-browser checks.
+
+## SEO remediation (1 December 2026)
+
+- **Meta description:** shortened to 155 characters; title remains 50 characters.
+- **Structured data:** `LocalBusiness` with `priceRange` and nine offers, including the Backdrops `AggregateOffer` at 450 AUD; the logo now uses `logo-640.webp`.
+- **Sitemap:** one canonical URL with `lastmod` `2026-12-01`; `changefreq` and `priority` removed.
+- **Tests:** new `tests/seo.test.js` parses the JSON-LD, checks the FAQ and offer data, validates the sitemap XML and enforces the description length. Node suite **63/63**, Auckland **24/24**, browser **54/54**.
+- **Redirect example:** `deploy/htaccess.example` now redirects `/index.html` to `/` and collapses `http://www` to the HTTPS apex in one hop. Live `.htaccess` upload is separate from the GitHub site deployment.

@@ -7,11 +7,12 @@ DirectoryIndex index.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Force HTTPS on the host that served the request.
-  RewriteCond %{HTTPS} !=on
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Canonicalise the directory index.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ https://photoboothsydneyhire.com.au/ [L,R=301]
 
-  # Canonical host: apex. Remove this block if www is the chosen canonical host.
+  # Force HTTPS and the apex host in one redirect.
+  RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^www\.photoboothsydneyhire\.com\.au$ [NC]
   RewriteRule ^ https://photoboothsydneyhire.com.au%{REQUEST_URI} [L,R=301]
 </IfModule>

@@ -39,7 +39,7 @@ These query values only choose a simulated response. Form details are never writ
 node --test tests/*.test.js
 ```
 
-This runs 60 catalogue, validation, date/time-zone, preview-protection, deployment and send-seam checks without a browser.
+This runs 63 catalogue, validation, date/time-zone, SEO, preview-protection, deployment and send-seam checks without a browser.
 
 For browser verification, the preview server must be running:
 

@@ -178,7 +178,7 @@ a subdomain/VPS, or rebuilding as a WordPress theme. That decision belongs to th
 
 - Protected preview: `http://127.0.0.1:4173/` (generated noindex copy)
 - Browser results: `docs/verification/browser-results.json` (54/54 checks, 1 December 2026)
-- Unit tests: 60/60 passing, including 24/24 with `TZ=Pacific/Auckland`
+- Unit tests: 63/63 passing, including 24/24 with `TZ=Pacific/Auckland`
 - Deployment gate: `node scripts/check-live-config.mjs` exits 0 with the configured public IDs
 - Lighthouse 13.6.0: Accessibility 100, Best Practices 100, SEO 100 on the production build
   (`docs/verification/lighthouse.json`, 1 December 2026)
