@@ -180,4 +180,7 @@ The regenerated evidence is in `docs/verification/browser-results.json`,
   View more control. The old gallery, hero/service photos and ribbon stickers are gone from `site/`;
   the logo, favicon and approved 360 service photo remain as documented exceptions.
 - Regenerated the browser screenshots and `browser-results.json`.
+- **Live deployment:** GitHub Actions run `46807688866` passed. Live checks: nine package cards,
+  nine gallery tiles, Backdrop Styling form prefill, no AUD wording, all 100 retired image URLs return
+  404, new photos return 200, sitemap `lastmod` `2026-12-02`.
 - Deployment and live smoke checks are recorded in [RELEASE-READINESS.md](RELEASE-READINESS.md).

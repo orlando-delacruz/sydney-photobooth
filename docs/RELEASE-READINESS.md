@@ -23,7 +23,11 @@ records were not changed.
   stickers were removed from `site/`. The logo, favicon and the approved 360 service photo remain as
   documented brand/product exceptions.
 - The gallery now shows all nine photos with no View more control.
-- Local verification after the change: Node 63/63, Auckland 24/24, browser 54/54.
+- Local verification after the change: Node 63/63, Auckland 24/24, browser 54/54, Lighthouse 100/100/100.
+- Deployed on 2 December 2026 with GitHub Actions run `46807688866`. The retired image files were
+  deleted from the document root; live checks show nine package cards, nine gallery tiles, the
+  Backdrop Styling card and its form prefill, no “Australian dollars” copy, and 404 responses for the
+  old gallery/hero image URLs. Sitemap `lastmod` is `2026-12-02`.
 
 ## Live deployment (1 December 2026)
 
