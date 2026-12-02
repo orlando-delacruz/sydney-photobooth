@@ -30,10 +30,11 @@ function valid(overrides = {}) {
   }
 }
 
-test('catalogue keeps three services and eight packages', () => {
+test('catalogue keeps three services and nine packages', () => {
   assert.deepEqual(SERVICES, ['Premium Photobooth', '360 Video Booth', 'Backdrops'])
-  assert.equal(PACKAGES.length, 8)
+  assert.equal(PACKAGES.length, 9)
   assert.equal(packageService('The 360 Video Booth — 2 Hours'), '360 Video Booth')
+  assert.equal(packageService('Backdrop Styling'), 'Backdrops')
   assert.equal(packageService('Backdrops'), '')
 })
 
@@ -84,6 +85,19 @@ test('a package must match the selected service', () => {
   )
   assert.equal(result.ok, false)
   assert.match(result.errors.service, /matches the service/i)
+
+  const backdrops = validateEnquiry(
+    valid({ service: 'Backdrops', package: 'Backdrop Styling' }),
+    { today: TODAY }
+  )
+  assert.equal(backdrops.ok, true)
+
+  const mismatch = validateEnquiry(
+    valid({ service: 'Premium Photobooth', package: 'Backdrop Styling' }),
+    { today: TODAY }
+  )
+  assert.equal(mismatch.ok, false)
+  assert.match(mismatch.errors.service, /matches the service/i)
 })
 
 test('a past event date is rejected', () => {

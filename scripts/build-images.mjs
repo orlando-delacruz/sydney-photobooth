@@ -1,10 +1,11 @@
-﻿// Build responsive WebP variants from the client's event photos.
+// Build responsive WebP variants from the client's Sydney photo folder.
 //
-// Source: the sibling Shot and Prints project (read-only). These photos are
-// used in the local preview pending written approval for Sydney reuse.
+// Source: C:/Users/SSD-ORLANDO/Pictures/Sydney (read-only). This is the only
+// photo source for the site. The nine supplied JPEGs replace the previous
+// gallery and hero/service photography.
 //
 // Usage: node scripts/build-images.mjs
-import { copyFile, mkdir, readFile } from 'node:fs/promises'
+import { mkdir } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,39 +14,91 @@ const require = createRequire(import.meta.url)
 const sharp = require('C:/Users/SSD-ORLANDO/Documents/Project/shot-and-prints/node_modules/sharp')
 
 const here = dirname(fileURLToPath(import.meta.url))
-const source = 'C:/Users/SSD-ORLANDO/Documents/Project/shot-and-prints/Events'
+const source = 'C:/Users/SSD-ORLANDO/Pictures/Sydney'
 const output = join(here, '..', 'site', 'assets', 'img')
 
+// The nine supplied photos, in gallery order.
 const photos = [
   {
-    name: 'hero-booth',
-    file: 'polished-event-photobooth-setup.webp',
-    widths: [480, 720, 960],
-    ratio: [4, 3],
+    id: 'photo-01',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.06 PM (1).jpeg',
+    alt: 'Pink and gold balloon styling for an 18th birthday, with a lit number 18 and a floral backdrop',
   },
   {
-    name: 'hero-guests',
-    file: 'img-3243.webp',
-    widths: [480, 720, 960],
-    ratio: [4, 3],
+    id: 'photo-02',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.06 PM.jpeg',
+    alt: 'Pink and gold balloon garlands around a personalised 16th birthday backdrop',
   },
   {
-    name: 'hero-360',
-    file: '360-booth.webp',
+    id: 'photo-03',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.07 PM (1).jpeg',
+    alt: 'Three celebration backdrops: a purple sequin 16th birthday, a Christmas arch and a New Year balloon display',
+  },
+  {
+    id: 'photo-04',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.07 PM (2).jpeg',
+    alt: 'Blue and silver balloon arch around a shimmering 80th anniversary backdrop',
+  },
+  {
+    id: 'photo-05',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.07 PM.jpeg',
+    alt: 'Blue and pink balloon arches and personalised pillars for a joint 13th and 15th birthday',
+  },
+  {
+    id: 'photo-06',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.20 PM (1).jpeg',
+    alt: 'Group of guests wearing novelty glasses posing around a wooden Sydney Photobooth booth',
+  },
+  {
+    id: 'photo-07',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.20 PM.jpeg',
+    alt: 'Wooden Sydney Photobooth booth with a ring light, printer and branded table at an outdoor event',
+  },
+  {
+    id: 'photo-08',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.21 PM (1).jpeg',
+    alt: 'Wooden photo booth with a floral curtain, props table and printer at an indoor venue',
+  },
+  {
+    id: 'photo-09',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.21 PM.jpeg',
+    alt: 'Two guests posing with props in front of a gold 26 balloon backdrop beside a wooden booth',
+  },
+]
+
+// Hero and service card images. These are cropped to the site's 4:3 frame.
+const slots = [
+  {
+    name: 'hero-setup',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.20 PM.jpeg',
     widths: [480, 720, 960],
     ratio: [4, 3],
     position: 'centre',
   },
   {
-    name: 'service-premium',
-    file: '882cf40f-826e-4cf9-8bb8-4d6e75cafac0.webp',
+    name: 'hero-group',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.20 PM (1).jpeg',
     widths: [480, 720, 960],
     ratio: [4, 3],
     position: 'centre',
   },
   {
-    name: 'service-360',
-    file: '360-booth-1.webp',
+    name: 'hero-styling',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.21 PM.jpeg',
+    widths: [480, 720, 960],
+    ratio: [4, 3],
+    position: 'centre',
+  },
+  {
+    name: 'service-booth',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.21 PM (1).jpeg',
+    widths: [480, 720, 960],
+    ratio: [4, 3],
+    position: 'centre',
+  },
+  {
+    name: 'service-styling',
+    file: 'WhatsApp Image 2026-12-01 at 5.17.07 PM (2).jpeg',
     widths: [480, 720, 960],
     ratio: [4, 3],
     position: 'centre',
@@ -55,61 +108,34 @@ const photos = [
 await mkdir(output, { recursive: true })
 
 for (const photo of photos) {
-  const input = join(source, photo.file)
+  for (const width of [480, 960]) {
+    await sharp(join(source, photo.file))
+      .rotate()
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 76, effort: 5 })
+      .toFile(join(output, `${photo.id}-${width}.webp`))
+  }
+}
+
+for (const photo of slots) {
   for (const width of photo.widths) {
     const height = Math.round((width * photo.ratio[1]) / photo.ratio[0])
-    const target = join(output, `${photo.name}-${width}.webp`)
-    await sharp(input)
+    await sharp(join(source, photo.file))
       .rotate()
       .resize(width, height, {
         fit: 'cover',
         position: photo.position ?? 'centre',
       })
       .webp({ quality: 78, effort: 5 })
-      .toFile(target)
+      .toFile(join(output, `${photo.name}-${width}.webp`))
   }
 }
-
-// Full photo library from the owner's folders (scripts/gallery.json: source, alt text, size).
-// Photos narrower than 960 px get a single 480 px file so nothing is upscaled.
-const gallery = JSON.parse(await readFile(join(here, 'gallery.json'), 'utf8'))
-for (const item of gallery) {
-  for (const width of [480, 960]) {
-    if (width === 960 && item.width < 960) continue
-    await sharp(item.source)
-      .rotate()
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 76, effort: 5 })
-      .toFile(join(output, `${item.id}-${width}.webp`))
-  }
-}
-
-// Backdrops service image taken from the gallery library (pink and gold balloon arch).
-for (const [name, id] of [['service-backdrops', 'gallery-06']]) {
-  const item = gallery.find((photo) => photo.id === id)
-  for (const width of [480, 720, 960]) {
-    await sharp(item.source)
-      .rotate()
-      .resize(width, Math.round((width * 3) / 4), { fit: 'cover', position: 'centre' })
-      .webp({ quality: 78, effort: 5 })
-      .toFile(join(output, `${name}-${width}.webp`))
-  }
-}
-
-// Logo (transparent) and package ribbon stickers.
-const logoSource = 'C:/Users/SSD-ORLANDO/Pictures/Sydney Photobooth/logo-nobg.png'
-for (const width of [320, 640]) {
-  await sharp(logoSource).resize({ width }).webp({ quality: 88, effort: 5 }).toFile(join(output, `logo-${width}.webp`))
-}
-await copyFile(join(source, 'best-seller-224.webp'), join(output, 'ribbon-best-seller.webp'))
-await copyFile(join(source, 'top-rated-224.webp'), join(output, 'ribbon-top-rated.webp'))
 
 // Social share image (JPG for broad crawler support).
-await sharp(join(source, 'img-3243.webp'))
+await sharp(join(source, 'WhatsApp Image 2026-12-01 at 5.17.21 PM.jpeg'))
   .rotate()
   .resize(1200, 630, { fit: 'cover', position: 'centre' })
   .jpeg({ quality: 82, mozjpeg: true })
-  .toFile(join(output, 'og-sydney-photobooth.jpg'))
+  .toFile(join(output, 'og-sydney-photobooth-2026.jpg'))
 
-console.log(`Built ${photos.length} responsive photo sets and ${gallery.length} gallery photos in ${output}`)
-
+console.log(`Built ${photos.length} gallery photos, ${slots.length} hero/service sets and one social image in ${output}`)

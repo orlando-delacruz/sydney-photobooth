@@ -53,3 +53,36 @@ jobs:
             open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\";
             mirror --reverse --verbose --parallel=4 --exclude-glob .git* ./site/ \"$FTP_DIR\";
           "
+
+      - name: Remove retired image files from production
+        env:
+          FTP_SERVER: ${{ secrets.NAMECHEAP_FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.NAMECHEAP_FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.NAMECHEAP_FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.NAMECHEAP_FTP_DIR }}
+        run: |
+          set -euo pipefail
+          : "${FTP_SERVER:?Missing NAMECHEAP_FTP_SERVER}"
+          : "${FTP_USERNAME:?Missing NAMECHEAP_FTP_USERNAME}"
+          : "${FTP_PASSWORD:?Missing NAMECHEAP_FTP_PASSWORD}"
+          : "${FTP_DIR:?Missing NAMECHEAP_FTP_DIR}"
+
+          if [ ! -f deploy/obsolete-images.txt ]; then
+            echo "No retired image manifest; skipping."
+            exit 0
+          fi
+
+          {
+            echo "set ftp:ssl-force true;"
+            echo "set ftp:ssl-protect-data true;"
+            echo "set ssl:verify-certificate yes;"
+            echo "set net:timeout 20;"
+            echo "set net:max-retries 3;"
+            echo "open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" \"$FTP_SERVER\";"
+            while IFS= read -r file; do
+              if [ -n "$file" ]; then
+                echo "rm -f \"$FTP_DIR/$file\";"
+              fi
+            done < deploy/obsolete-images.txt
+            echo "bye;"
+          } | lftp

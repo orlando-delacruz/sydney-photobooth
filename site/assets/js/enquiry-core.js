@@ -16,6 +16,7 @@ export const PACKAGES = [
   { name: 'The 360 Video Booth — 3 Hours', service: '360 Video Booth' },
   { name: 'The 360 Video Booth — 4 Hours', service: '360 Video Booth' },
   { name: 'The 360 Video Booth — 5 Hours', service: '360 Video Booth' },
+  { name: 'Backdrop Styling', service: 'Backdrops' },
 ]
 
 const NAME_MAX = 80

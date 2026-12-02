@@ -99,8 +99,8 @@ node scripts/verify.mjs
 
 ## Evidence detail
 
-- Screenshots: `docs/verification/screenshots/` (desktop, mobile, laptop, full-page, gallery,
-  packages, enquiry, mobile menu, sticky CTA, 404, preview success/error and public fail-closed).
+- Screenshots: `docs/verification/screenshots/` (desktop and mobile hero, gallery, packages,
+  enquiry, mobile menu, sticky CTA, 404, preview success/error and public fail-closed).
 - Lighthouse report: `docs/verification/lighthouse.json` and `lighthouse.html`, run on the current
   production build with zero contrast failures.
 - Browser log: `docs/verification/browser-results.json` (54 checks, 0 failed).
@@ -108,7 +108,7 @@ node scripts/verify.mjs
   upload.
 - No new dependencies were added.
 
-## Production-only checks still required
+## Production-only checks (completed 1 December 2026)
 
 - Real EmailJS delivery through the dedicated Sydney service/template and confirmed inbox.
 - Live reCAPTCHA v2 rendering and validation at 320 px and desktop.
@@ -116,7 +116,7 @@ node scripts/verify.mjs
 - One labelled test enquiry with Reply-To verification.
 - Live confirmation that the published photos, privacy notice, claims and Backdrops $450 price
   match the approvals in [APPROVALS.md](APPROVALS.md).
-- Cross-browser checks in Firefox/Safari.
+- Cross-browser checks in Firefox/Safari remain optional.
 
 ## Re-verification after the 1 December 2026 scope change
 
@@ -159,3 +159,25 @@ The regenerated evidence is in `docs/verification/browser-results.json`,
 - **Live deployment:** GitHub Actions run `46587669500` completed; the live sitemap has the new `lastmod`, and `/index.html` plus `https://www` redirect to the apex. The root `.htaccess` was updated manually and is not part of the site upload. Run `46595767671` removed the old Search Console verification tag after it became an unused ownership token.
 - **Search Console:** property `https://photoboothsydneyhire.com.au/` was verified by HTML meta tag on 1 December 2026. Sitemap `https://photoboothsydneyhire.com.au/sitemap.xml` submitted; status **Success**, one discovered page. Indexing was requested; URL inspection currently reports “Discovered — currently not indexed”. The live page no longer contains the removed tag.
 - **Remaining redirect:** `http://www` still takes two hops because LiteSpeed applies a same-host HTTPS redirect before `.htaccess`; cPanel reports Force HTTPS Off and exposes no toggle, so this needs a host-level LiteSpeed change. The canonical result is correct.
+
+## Package and image update (2 December 2026)
+
+**Run:** 2 December 2026
+**Preview:** <http://127.0.0.1:4173/> rebuilt from the current `site/`.
+
+| Suite | Result |
+| --- | --- |
+| Node catalogue / validation / date / SEO / preview / deployment / send seam | **63 passed, 0 failed** |
+| Auckland time-zone enquiry suite (`TZ=Pacific/Auckland`) | **24 passed, 0 failed** |
+| Browser checks (`scripts/verify.mjs`) against the protected preview | **54 passed, 0 failed** |
+| Lighthouse 13.6.0 (production build, mobile) | Accessibility 100, Best Practices 100, SEO 100 |
+
+- Added the **Backdrop Styling** package: From $450, no duration, four Backdrops inclusions; the form
+  option and package/service validation are wired.
+- Removed the public “Australian dollars” / “AUD” sentences; `priceCurrency: AUD` remains in the
+  JSON-LD.
+- Replaced the event photography with the nine supplied images. The gallery shows all nine with no
+  View more control. The old gallery, hero/service photos and ribbon stickers are gone from `site/`;
+  the logo, favicon and approved 360 service photo remain as documented exceptions.
+- Regenerated the browser screenshots and `browser-results.json`.
+- Deployment and live smoke checks are recorded in [RELEASE-READINESS.md](RELEASE-READINESS.md).

@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-01T06:03:25.268Z",
+  "ranAt": "2026-12-02T04:07:53.297Z",
   "preview": "http://127.0.0.1:4173/",
   "browser": "Chromium 153.0.8010.12 (Playwright)",
   "total": 54,
@@ -213,7 +213,7 @@
     },
     {
       "group": "Responsive layout and images",
-      "name": "all eight packages are visible cards in a three-column grid on desktop",
+      "name": "all nine packages are visible cards in a three-column grid on desktop",
       "status": "pass"
     },
     {
@@ -223,7 +223,7 @@
     },
     {
       "group": "Responsive layout and images",
-      "name": "the desktop gallery shows 10 of 43 photos and View more reveals the rest",
+      "name": "the desktop gallery shows all nine photos without a View more control",
       "status": "pass"
     },
     {

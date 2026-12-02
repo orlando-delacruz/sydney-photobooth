@@ -23,10 +23,10 @@ private celebrations. They need to answer three questions quickly:
 
 - Three services: **Premium Photobooth**, **360 Video Booth** and **Backdrops** (from $450,
   including delivery, setup and pack-down).
-- Eight packages across photo booth hire and 360 video. Names, durations, prices, units and
-  inclusions come from the client's catalogue. The Roaming Photobooth, Photographer W/ Instant
-  Print package and $130 add-on were removed on 1 December 2026. See
-  [docs/CONTENT-CHECKLIST.md](docs/CONTENT-CHECKLIST.md).
+- Nine packages: eight across photo booth hire and 360 video, plus a **Backdrop Styling** package
+  from $450. Names, durations, prices, units and inclusions come from the client's catalogue. The
+  Roaming Photobooth, Photographer W/ Instant Print package and $130 add-on were removed on
+  1 December 2026. See [docs/CONTENT-CHECKLIST.md](docs/CONTENT-CHECKLIST.md).
 - The page is one scrolling document with section links. There is no booking engine, payment flow or
   client dashboard.
 - Enquiries are validated in the browser and delivered by a dedicated Sydney EmailJS template when

@@ -296,17 +296,18 @@ await check('all package rows carry the exact catalogue name, duration, price an
     ['The 360 Video Booth — 3 Hours', '3 hours', '$450', 'total'],
     ['The 360 Video Booth — 4 Hours', '4 hours', '$600', 'total'],
     ['The 360 Video Booth — 5 Hours', '5 hours', '$750', 'total'],
+    ['Backdrop Styling', null, '$450', 'From'],
   ]
   const rows = await page.locator('.package-row').evaluateAll((elements) =>
     elements.map((row) => ({
       action: row.querySelector('.package-action')?.dataset.package,
       name: row.querySelector('h3')?.textContent.trim(),
-      duration: row.querySelector('.package-duration')?.textContent.replace('Duration', '').trim(),
+      duration: row.querySelector('.package-duration')?.textContent.replace('Duration', '').trim() ?? null,
       price: row.querySelector('.package-price span')?.textContent.trim(),
       unit: row.querySelector('.package-price')?.textContent.replace(row.querySelector('.package-price span')?.textContent, '').trim(),
     }))
   )
-  assert.equal(rows.length, 8)
+  assert.equal(rows.length, 9)
   assert.deepEqual(
     rows.map((row) => [row.name, row.duration, row.price, row.unit]),
     expected
@@ -328,6 +329,7 @@ await check('every package action preselects its package and matching service', 
     ['The 360 Video Booth — 3 Hours', '360 Video Booth'],
     ['The 360 Video Booth — 4 Hours', '360 Video Booth'],
     ['The 360 Video Booth — 5 Hours', '360 Video Booth'],
+    ['Backdrop Styling', 'Backdrops'],
   ]
   for (const [packageName, serviceName] of cases) {
     await open(page)
@@ -946,7 +948,7 @@ await check('reduced motion and no JS show every element immediately', async () 
   await noJsContext.close()
 })
 
-await check('all eight packages are visible cards in a three-column grid on desktop', async () => {
+await check('all nine packages are visible cards in a three-column grid on desktop', async () => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto(base, { waitUntil: 'networkidle' })
   const cards = await page.locator('.package-row').evaluateAll((els) =>
@@ -955,18 +957,18 @@ await check('all eight packages are visible cards in a three-column grid on desk
       return { w: Math.round(box.width), left: Math.round(box.left), visible: box.width > 200 && box.height > 300 && getComputedStyle(el).visibility === 'visible' }
     })
   )
-  assert.equal(cards.length, 8)
+  assert.equal(cards.length, 9)
   assert.ok(cards.every((card) => card.visible))
   assert.equal(new Set(cards.map((card) => card.left)).size, 3, 'three columns')
-  assert.equal(await page.locator('.package-ribbon').count(), 8)
+  assert.equal(await page.locator('.package-ribbon').count(), 0)
   const badges = await page.locator('.package-badge').allInnerTexts()
-  assert.deepEqual(badges, ['Basic', 'Most Popular', 'Best Value', 'Best Value', '360 experience', 'Best Value', 'Best Value', 'Best Value'])
+  assert.deepEqual(badges, ['Basic', 'Most Popular', 'Best Value', 'Best Value', '360 experience', 'Best Value', 'Best Value', 'Best Value', 'Styling'])
 })
 
 await check('on mobile the package cards and gallery scroll in snap strips with a position indicator', async () => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(base, { waitUntil: 'networkidle' })
-  for (const [id, metaId, total] of [['package-strip', 'package-meta', 8], ['gallery-strip', 'gallery-meta', 43]]) {
+  for (const [id, metaId, total] of [['package-strip', 'package-meta', 9], ['gallery-strip', 'gallery-meta', 9]]) {
     const strip = await page.locator('#' + id).evaluate((el) => ({ overflow: getComputedStyle(el).overflowX, scroll: el.scrollWidth, client: el.clientWidth, snap: getComputedStyle(el).scrollSnapType }))
     assert.equal(strip.overflow, 'auto')
     assert.ok(strip.scroll > strip.client * 2, id + ' should scroll: ' + strip.scroll + ' vs ' + strip.client)
@@ -981,20 +983,14 @@ await check('on mobile the package cards and gallery scroll in snap strips with 
   assert.ok(page2.sw <= page2.cw + 1, 'page overflow ' + page2.sw + ' > ' + page2.cw)
 })
 
-await check('the desktop gallery shows 10 of 43 photos and View more reveals the rest', async () => {
+await check('the desktop gallery shows all nine photos without a View more control', async () => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto(base, { waitUntil: 'networkidle' })
   const shown = () => page.locator('.gallery-tile').evaluateAll((els) => els.filter((el) => el.offsetParent !== null).length)
-  assert.equal(await page.locator('.gallery-tile').count(), 43)
-  assert.equal(await shown(), 10)
-  assert.equal(await page.locator('#gallery-count').textContent(), 'Showing 10 of 43 photos')
-  await page.locator('#gallery-toggle').scrollIntoViewIfNeeded()
-  await page.locator('#gallery-toggle').click()
-  assert.equal(await shown(), 43)
-  assert.equal(await page.locator('#gallery-count').textContent(), 'Showing 43 of 43 photos')
-  assert.equal(await page.locator('#gallery-toggle').getAttribute('aria-expanded'), 'true')
-  await page.locator('#gallery-toggle').click()
-  assert.equal(await shown(), 10)
+  assert.equal(await page.locator('.gallery-tile').count(), 9)
+  assert.equal(await shown(), 9)
+  assert.equal(await page.locator('#gallery-count').textContent(), 'Showing all 9 photos')
+  assert.equal(await page.locator('#gallery-toggle').isHidden(), true)
 })
 
 await check('photos open in a lightbox that steps with the keyboard and returns focus', async () => {
@@ -1003,7 +999,7 @@ await check('photos open in a lightbox that steps with the keyboard and returns 
   await page.locator('.hero-print--booth .lightbox-link').click()
   const dialog = page.locator('dialog.lightbox')
   assert.equal(await dialog.evaluate((el) => el.open), true)
-  assert.match(await page.locator('.lightbox-img').getAttribute('src'), /hero-booth-960\.webp$/)
+  assert.match(await page.locator('.lightbox-img').getAttribute('src'), /hero-setup-960\.webp$/)
   assert.equal(await page.locator('.lightbox-count').innerText(), '1 / 3')
   await page.keyboard.press('ArrowRight')
   assert.equal(await page.locator('.lightbox-count').innerText(), '2 / 3')
@@ -1014,9 +1010,9 @@ await check('photos open in a lightbox that steps with the keyboard and returns 
   assert.equal(await page.evaluate(() => document.activeElement.classList.contains('lightbox-link')), true)
   await page.locator('.gallery-tile').first().scrollIntoViewIfNeeded()
   await page.locator('.gallery-tile').first().click()
-  assert.equal(await page.locator('.lightbox-count').innerText(), '1 / 43')
+  assert.equal(await page.locator('.lightbox-count').innerText(), '1 / 9')
   await page.keyboard.press('ArrowLeft')
-  assert.equal(await page.locator('.lightbox-count').innerText(), '43 / 43')
+  assert.equal(await page.locator('.lightbox-count').innerText(), '9 / 9')
   await page.locator('.lightbox-close').click()
   assert.equal(await dialog.evaluate((el) => el.open), false)
 })
@@ -1150,7 +1146,7 @@ await check('the share image is 1200 by 630 and the preview robots file blocks c
   await open(page)
   const dimensions = await page.evaluate(async () => {
     const image = new Image()
-    image.src = 'assets/img/og-sydney-photobooth.jpg'
+    image.src = 'assets/img/og-sydney-photobooth-2026.jpg'
     await image.decode()
     return { width: image.naturalWidth, height: image.naturalHeight }
   })

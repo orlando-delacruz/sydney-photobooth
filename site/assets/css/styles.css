@@ -1040,6 +1040,13 @@ p {
   line-height: 1;
 }
 
+.package-price small {
+  color: var(--slate);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
 .package-tagline {
   margin: 0 0 1.25rem;
   color: var(--slate);
@@ -1049,6 +1056,7 @@ p {
 
 .package-row .check-list {
   flex: 1;
+  align-content: start;
   gap: 0.7rem;
   margin-bottom: 1.75rem;
 }
@@ -1219,6 +1227,10 @@ p {
   align-items: center;
   gap: 1rem;
   margin-top: 2.5rem;
+}
+
+#gallery-toggle[hidden] {
+  display: none;
 }
 
 .gallery-count {

@@ -8,8 +8,8 @@ photography, white rounded cards and a peach packages band. The system is docume
 [DESIGN.md](../DESIGN.md); tokens and components live in `site/assets/css/styles.css`.
 
 The opening is a white hero with a faint camera pattern, a left-aligned headline and two actions,
-a tilted three-photo collage and a feature row. Below it, three service cards lead into eight package
-cards, a 43-photo gallery and a three-step process panel. The page closes with an orange gradient
+a tilted three-photo collage and a feature row. Below it, three service cards lead into nine package
+cards, a nine-photo gallery and a three-step process panel. The page closes with an orange gradient
 enquiry panel and an espresso footer.
 
 | Design role | Value |
@@ -31,10 +31,10 @@ prices and metadata. Both are self-hosted OFL font files.
 
 | Section | Layout and behaviour |
 | --- | --- |
-| Header and `#home` | Sticky white header with logo, seven section links, active-link underline and a compact **Book now** action. Below 1080 px the links use a native `<details>` disclosure. The hero holds the headline, quote/gallery actions, a three-photo collage and a four-item feature row. |
+| Header and `#home` | Sticky white header with logo, seven section links, active-link underline and a compact **Book now** action. Below 1080 px the links use a native `<details>` disclosure. The hero holds the headline, quote/gallery actions, a three-photo collage and a three-item feature row. |
 | `#services` | Three equal-height service cards: Premium Photobooth, 360 Video Booth and Backdrops. Each has a photo, icon, summary, native “Learn more” disclosure with its own inclusions and an enquiry action. Backdrops shows “From $450”. |
-| `#packages` | Peach band with eight catalogue cards in a three-column grid on desktop. Cards carry a gradient border, optional ribbon sticker and badge, duration, large price, full inclusion list and a Book now action. The Three-Hour Photo Booth is featured. Below 1080 px the cards become a snap strip with a counter and progress dots. |
-| `#gallery` | Three-column masonry grid of 43 photos with tall tiles and descriptive alt text. The first 10 are shown; **View more** reveals the rest. Below 1080 px it becomes a snap strip with a counter and progress bar. |
+| `#packages` | Peach band with nine catalogue cards in a three-column grid on desktop. Cards carry a gradient border, badge, optional duration, large price, full inclusion list and a Book now action. Backdrop Styling shows “From $450” with no duration. The Three-Hour Photo Booth is featured. Below 1080 px the cards become a snap strip with a counter and progress dots. |
+| `#gallery` | Three-column masonry grid of the nine supplied photos with tall tiles and descriptive alt text. All nine are shown; the View more control is hidden. Below 1080 px it becomes a snap strip with a counter and progress bar. |
 | `#how-it-works` | Peach process panel with three numbered steps: Book Now, Plan, Celebrate. |
 | `#faq` | Two-column FAQ with a sticky intro and native disclosure rows; the first answer starts open. |
 | `#enquiry` | Orange gradient panel beside a white form card. The form includes contact details, event date, venue, service, package, message, spam check, inline errors and a privacy notice. |

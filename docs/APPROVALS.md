@@ -29,6 +29,21 @@ The client confirmed a three-service scope, which supersedes item 5 above:
 - 360 Booth keeps the existing company photos. New backdrop photos are still being produced and
   are not part of this change.
 
+## Scope change (2 December 2026)
+
+The client supplied `C:\Users\SSD-ORLANDO\Pictures\Sydney` and instructed:
+
+- Replace every event photograph with the nine supplied images.
+- Add a **Backdrop Styling** package to the packages section, priced **From $450**, with no duration
+  and the four Backdrops inclusions.
+- Remove the remaining photographer/photo-service wording. The Photographer W/ Instant Print package
+  and roaming copy were already removed on 1 December 2026; the booth’s own photo features stay.
+- Keep the “$” symbol and remove the public “Australian dollars” / “AUD” wording.
+
+The old 43-photo gallery, hero/service photography and ribbon stickers are retired. The logo and
+favicon stay as brand assets because the supplied folder contains no replacement. The approved
+360 service photo stays because no 360 booth photo exists in the new folder.
+
 ## What this authorises
 
 - Uploading the contents of `site/` to the approved Namecheap document root.
@@ -37,15 +52,15 @@ The client confirmed a three-service scope, which supersedes item 5 above:
 - Advertising Backdrop styling from $450.
 - Sending one labelled live test enquiry after the EmailJS template reCAPTCHA check is enabled and the site is deployed.
 
-## Still required before launch
+## Launch setup (completed 1 December 2026)
 
-These are setup inputs, not new approvals:
+These were setup inputs, not new approvals, and are now complete:
 
-- EmailJS template content confirmed and reCAPTCHA v2 enabled with the secret key.
-- Namecheap hosting product, FTP/SFTP host, username, password and document-root path.
-- HTTPS/canonical host and DNS/MX backup.
-- GitHub repository and the deployment secrets described in [DEPLOYMENT.md](DEPLOYMENT.md).
-- One live test enquiry delivered to the approved inbox.
+- EmailJS template and reCAPTCHA v2 configured; live test accepted and inbox/Reply-To confirmed.
+- Namecheap hosting, FTP account and document root `public_html` configured.
+- HTTPS, canonical host and DNS/MX backups verified.
+- GitHub repository and deployment secrets configured; Actions deployment passed.
+- One labelled live test enquiry delivered to the approved inbox.
 
 ## Boundaries
 

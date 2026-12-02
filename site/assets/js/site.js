@@ -321,17 +321,23 @@ if (galleryStrip && galleryToggle && galleryCount) {
   const total = galleryStrip.children.length
   const initial = 10
   let expanded = false
-  const syncGallery = () => {
-    galleryStrip.classList.toggle('is-collapsed', !expanded)
-    galleryToggle.setAttribute('aria-expanded', String(expanded))
-    galleryToggle.querySelector('.toggle-label').textContent = expanded ? 'Show less' : `View more (${total - initial} more)`
-    galleryCount.textContent = `Showing ${expanded ? total : initial} of ${total} photos`
-  }
-  galleryToggle.hidden = false
-  galleryToggle.addEventListener('click', () => {
-    expanded = !expanded
+  if (total > initial) {
+    const syncGallery = () => {
+      galleryStrip.classList.toggle('is-collapsed', !expanded)
+      galleryToggle.setAttribute('aria-expanded', String(expanded))
+      galleryToggle.querySelector('.toggle-label').textContent = expanded ? 'Show less' : `View more (${total - initial} more)`
+      galleryCount.textContent = `Showing ${expanded ? total : initial} of ${total} photos`
+    }
+    galleryToggle.hidden = false
+    galleryToggle.addEventListener('click', () => {
+      expanded = !expanded
+      syncGallery()
+      if (!expanded) galleryStrip.closest('section')?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' })
+    })
     syncGallery()
-    if (!expanded) galleryStrip.closest('section')?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' })
-  })
-  syncGallery()
+  } else {
+    galleryStrip.classList.remove('is-collapsed')
+    galleryToggle.hidden = true
+    galleryCount.textContent = `Showing all ${total} photos`
+  }
 }

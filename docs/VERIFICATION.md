@@ -1,13 +1,13 @@
 # Verification and release
 
 These checks are planned. Local results are recorded in
-[VERIFICATION-RESULTS.md](VERIFICATION-RESULTS.md); the live delivery/domain row remains pending
-production access and approval. Record the environment, date, and actual result as each check is run.
+[VERIFICATION-RESULTS.md](VERIFICATION-RESULTS.md); the live delivery and domain checks were completed
+on 1 December 2026. Record the environment, date, and actual result as each check is run.
 
 | Check | Expected result | Requirement |
 | --- | --- | --- |
 | Public page and navigation | One indexable production page at `/`; the generated local preview is noindex. All section links, package actions, and assets resolve. | R1, R4 |
-| Catalogue audit | Three matching services and eight priced packages. Every name, price, unit, duration, and inclusion matches the source; Backdrops starts at $450. | R2 |
+| Catalogue audit | Three matching services and nine priced packages. Every name, price, unit, duration, and inclusion matches the client catalogue; Backdrops starts at $450 as Backdrop Styling. | R2 |
 | Branding and content audit | Sydney copy, approved photos, accurate captions, and verified claims. Search visible copy and metadata for leftover older-brand and Melbourne references. | R3 |
 | Layout | At 320 px, a typical phone size, tablet size, and desktop size, text and controls fit without horizontal page scrolling. | R5 |
 | Visual system and readability | Warm Frame tokens, type scale, CTA family, gallery and native mobile disclosure are applied; body copy is at least 16 px and functional labels at least 12 px. | R3, R5 |

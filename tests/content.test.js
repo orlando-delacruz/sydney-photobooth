@@ -16,14 +16,15 @@ const visible = html
   .replace(/\s+/g, ' ')
 
 const EXPECTED_PACKAGES = [
-  ['The Two-Hour Photo Booth', '2 hours', '$350', 'total'],
-  ['The Three-Hour Photo Booth', '3 hours', '$450', 'total'],
-  ['The Four Hours Photobooth', '4 hours', '$550', 'total'],
-  ['The Five Hours Photobooth', '5 hours', '$650', 'total'],
-  ['The 360 Video Booth — 2 Hours', '2 hours', '$300', 'total'],
-  ['The 360 Video Booth — 3 Hours', '3 hours', '$450', 'total'],
-  ['The 360 Video Booth — 4 Hours', '4 hours', '$600', 'total'],
-  ['The 360 Video Booth — 5 Hours', '5 hours', '$750', 'total'],
+  ['The Two-Hour Photo Booth', '2 hours', '$350', 'total', false],
+  ['The Three-Hour Photo Booth', '3 hours', '$450', 'total', false],
+  ['The Four Hours Photobooth', '4 hours', '$550', 'total', false],
+  ['The Five Hours Photobooth', '5 hours', '$650', 'total', false],
+  ['The 360 Video Booth — 2 Hours', '2 hours', '$300', 'total', false],
+  ['The 360 Video Booth — 3 Hours', '3 hours', '$450', 'total', false],
+  ['The 360 Video Booth — 4 Hours', '4 hours', '$600', 'total', false],
+  ['The 360 Video Booth — 5 Hours', '5 hours', '$750', 'total', false],
+  ['Backdrop Styling', null, '$450', null, true],
 ]
 
 test('the first process step is labelled Book Now', () => {
@@ -46,23 +47,33 @@ test('three services appear with distinct names', () => {
   assert.doesNotMatch(visible, /roaming|photographer/i)
 })
 
-test('eight package rows match the Shot and Prints catalogue', () => {
-  const rows = [
-    ...html.matchAll(
-      /<article class="package-row[^"]*"[^>]*>[\s\S]*?<p class="package-duration"><span>Duration<\/span>([^<]+)<\/p>[\s\S]*?<h3>([^<]+)<\/h3>[\s\S]*?<p class="package-price"><span>([^<]+)<\/span> ([^<]+)<\/p>/g
-    ),
-  ].map((match) => [match[2].trim(), match[1].trim(), match[3].trim(), match[4].trim()])
+test('nine package rows match the catalogue', () => {
+  const articles = [...html.matchAll(/<article class="package-row[^"]*"[\s\S]*?<\/article>/g)].map(
+    (match) => match[0]
+  )
+  assert.equal(articles.length, 9)
 
-  assert.equal(rows.length, 8)
+  const rows = articles.map((block) => {
+    const name = block.match(/<h3>([^<]+)<\/h3>/)?.[1].trim()
+    const duration =
+      block.match(/<p class="package-duration"><span>Duration<\/span>([^<]+)<\/p>/)?.[1].trim() ?? null
+    const priceBlock = block.match(/<p class="package-price">([\s\S]*?)<\/p>/)?.[1] ?? ''
+    const from = /<small>From<\/small>/.test(priceBlock)
+    const price = priceBlock.match(/<span>([^<]+)<\/span>/)?.[1].trim()
+    const text = priceBlock.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    const unit = from ? null : text.replace(price, '').trim() || null
+    return [name, duration, price, unit, from]
+  })
+
   assert.deepEqual(rows, EXPECTED_PACKAGES)
 })
 
 test('every package action carries the exact package name and its service', () => {
   const actions = [...html.matchAll(/<a class="package-action"[^>]*data-package="([^"]+)"(?: data-service="([^"]*)")?[^>]*>/g)]
-  assert.equal(actions.length, 8)
+  assert.equal(actions.length, 9)
   const names = actions.map((match) => match[1])
   assert.deepEqual(names, EXPECTED_PACKAGES.map(([name]) => name))
-  assert.equal(actions.filter((match) => match[2]).length, 8)
+  assert.equal(actions.filter((match) => match[2]).length, 9)
 })
 
 test('form package options match the catalogue exactly', () => {
@@ -91,9 +102,10 @@ function inclusionItems(source, className) {
   )
 }
 
-test('package inclusion groups keep booth and 360 features distinct', () => {
+test('package inclusion groups keep booth, 360 and backdrop features distinct', () => {
   const booth = inclusionItems(chunk('packages-booth', 'packages-360'), 'check-list check-list--grid')
-  const threeSixty = inclusionItems(chunk('packages-360', null), 'check-list check-list--grid')
+  const threeSixty = inclusionItems(chunk('packages-360', 'packages-backdrops'), 'check-list check-list--grid')
+  const backdrops = inclusionItems(chunk('packages-backdrops', null), 'check-list check-list--grid')
 
   assert.deepEqual(booth, [
     'Professional setup and styling',
@@ -116,9 +128,16 @@ test('package inclusion groups keep booth and 360 features distinct', () => {
     'Professional setup and pack-down',
     'Public liability insured',
   ])
+  assert.deepEqual(backdrops, [
+    'Custom theme and colour palette',
+    'Balloon garlands and arches',
+    'Personalised names, numbers and signage',
+    'Delivery, setup and pack-down',
+  ])
   assert.ok(booth.includes('Instant photo printing and digital sharing'))
   assert.ok(!booth.includes('360 slow-motion video capture'))
   assert.ok(!threeSixty.includes('Instant photo printing and digital sharing'))
+  assert.ok(!backdrops.includes('360 slow-motion video capture'))
 })
 
 test('service inclusion lists remain distinct', () => {
@@ -160,7 +179,7 @@ test('local images and asset references exist', () => {
 
 test('all raster images have dimensions, lazy-loading below the fold and useful alt text', () => {
   const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0])
-  assert.equal(images.length, 59)
+  assert.equal(images.length, 17)
   for (const image of images) {
     assert.match(image, /alt="[^"]+"/)
     assert.match(image, /width="\d+"/)
@@ -184,7 +203,7 @@ test('metadata identifies Sydney and the intended domain', () => {
   assert.match(html, /<meta\s+name="twitter:description"\s+content="[^"]*backdrop styling[^"]*"/i)
   assert.match(html, /<meta name="robots" content="index, follow" \/>/)
   assert.match(html, /rel="canonical" href="https:\/\/photoboothsydneyhire\.com\.au\/"/)
-  assert.match(html, /property="og:image" content="https:\/\/photoboothsydneyhire\.com\.au\/assets\/img\/og-sydney-photobooth\.jpg"/)
+  assert.match(html, /property="og:image" content="https:\/\/photoboothsydneyhire\.com\.au\/assets\/img\/og-sydney-photobooth-2026\.jpg"/)
 })
 
 test('the package introduction scopes setup to booth and 360 packages', () => {
@@ -281,15 +300,15 @@ test('motion honours reduced-motion and never hides content without JS', () => {
 
 test('photos open in a lightbox and every button carries an icon', () => {
   const links = [...html.matchAll(/<a class="lightbox-link[^"]*" href="([^"]+)" data-lightbox="(hero|gallery)"/g)]
-  assert.equal(links.length, 46)
+  assert.equal(links.length, 12)
   assert.equal(links.filter((link) => link[2] === 'hero').length, 3)
-  assert.equal(links.filter((link) => link[2] === 'gallery').length, 43)
+  assert.equal(links.filter((link) => link[2] === 'gallery').length, 9)
   for (const [, href] of links) assert.ok(existsSync(join(site, href)), `missing lightbox image ${href}`)
   assert.doesNotMatch(html, /package-details|package-card/)
   const controls = [...html.matchAll(/<(a|button|summary)\b[^>]*class="[^"]*\bbutton\b[^"]*"[^>]*>[\s\S]*?<\/\1>/g)]
   assert.ok(controls.length >= 10)
   for (const [control] of controls) assert.match(control, /<svg\b/, control.slice(0, 120))
-  assert.equal((html.match(/<article class="package-row/g) || []).length, 8)
+  assert.equal((html.match(/<article class="package-row/g) || []).length, 9)
   const notFound = readFileSync(join(site, '404.html'), 'utf8')
   assert.match(notFound, /class="button[^"]*"[^>]*>[^<]*<svg/)
 })
@@ -312,7 +331,8 @@ test('primary docs describe the current design and photo scope', () => {
   const release = readFileSync(join(process.cwd(), 'docs', 'RELEASE-READINESS.md'), 'utf8')
   assert.match(frontend, /Warm Frame/)
   assert.match(requirements, /[Tt]hree services/)
-  assert.match(release, /43/)
+  assert.match(release, /Backdrop Styling/)
+  assert.match(release, /nine supplied images|nine client-supplied images|nine photos/)
 })
 
 test('the Backdrops service is offered on its card, in the footer and in the form', () => {

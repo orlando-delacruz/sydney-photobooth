@@ -37,9 +37,9 @@ breakpoint). Kickers are uppercase 13 px with letter-spacing. Functional text st
 ## Layout
 
 Shell `min(1200px, 100% - 6vw)`. Order: sticky white header (orange logo, active underline, Book
-now), white patterned hero with tilted three-photo collage and a feature row, services (4 cards, native
-"Learn more"), packages (nine Shot and Prints-style cards on peach: gradient border, ribbon sticker, pill badge, big price, full inclusions, rounded Enquire button; three columns on desktop, snap strip with counter and dots below 1080 px),
-gallery (all 43 photos in a three-column masonry grid with tall tiles, first 10 shown with "View more", snap strip with counter and progress bar below 1080 px), process panel (3 steps), FAQ
+now), white patterned hero with tilted three-photo collage and a feature row, services (3 cards, native
+"Learn more"), packages (nine cards on peach: gradient border, pill badge, big price, full inclusions, rounded Enquire button; three columns on desktop, snap strip with counter and dots below 1080 px),
+gallery (all nine supplied photos in a three-column masonry grid with tall tiles, snap strip with counter and progress bar below 1080 px), process panel (3 steps), FAQ
 accordion (first answer open), orange enquiry panel with white form card, privacy block, footer.
 Radii: 8 px controls, 14 px cards, 22 px panels.
 

@@ -12,6 +12,19 @@ Namecheap hosting server, a dedicated FTP account and four GitHub Actions secret
 Standard SSL certificate was installed, and one live test enquiry was submitted. MX/email-forwarding
 records were not changed.
 
+## Package and image update (2 December 2026)
+
+- Added **Backdrop Styling** as a ninth package card: From $450, no duration, custom theme/colour
+  palette, balloon garlands and arches, personalised names/numbers/signage, delivery/setup/pack-down.
+- Removed the public “Australian dollars” / “AUD” sentences. The “$” symbol remains; structured data
+  keeps `priceCurrency: AUD` because the business is priced in Australian dollars.
+- Replaced the event photography with the nine client-supplied images in
+  `C:\Users\SSD-ORLANDO\Pictures\Sydney`. The 43-photo gallery, old hero/service photos and ribbon
+  stickers were removed from `site/`. The logo, favicon and the approved 360 service photo remain as
+  documented brand/product exceptions.
+- The gallery now shows all nine photos with no View more control.
+- Local verification after the change: Node 63/63, Auckland 24/24, browser 54/54.
+
 ## Live deployment (1 December 2026)
 
 - **Live URL:** <https://photoboothsydneyhire.com.au/>.
@@ -26,7 +39,8 @@ records were not changed.
 
 ## Owner approvals (29 November 2026)
 
-See [APPROVALS.md](APPROVALS.md). Production upload, all 43 gallery photos plus hero/service imagery,
+See [APPROVALS.md](APPROVALS.md). Production upload, all 43 gallery photos plus hero/service imagery
+(superseded 2 December 2026 by the nine supplied photos),
 the privacy notice, the approved business claims and one labelled live test are approved. The scope
 changed on 1 December 2026 to three services, with Backdrops from $450 and no photographer offer.
 The designated Sydney inbox is `photoboothsydneyhire@gmail.com`. WordPress is rejected; the owner
@@ -111,7 +125,7 @@ are superseded by the section above.
 | 8 | Claim confirmations | Public liability cover, travel fee, 360 extension rate, space/power, setup wording, badges and Backdrops copy | **Given 29 Nov 2026** |
 | 9 | HTTPS and canonical host | No HTTPS response today; decide apex vs `www` and install a certificate | **Active: SSL installed, Force HTTPS and apex canonical verified** |
 | 10 | Backup and rollback capture | Preserve current DNS, mailbox forwarding and any hosting files before upload | **DNS/MX recorded; no file backup** |
-| 11 | One labelled live test enquiry | Only after a working Sydney EmailJS path and inbox | **Submitted 1 Dec 2026; form success; inbox confirmation pending** |
+| 11 | One labelled live test enquiry | Only after a working Sydney EmailJS path and inbox | **Submitted 1 Dec 2026; form success; inbox and Reply-To confirmed** |
 | 12 | Actual live cache headers | Confirm JavaScript revalidation after the host applies the configuration | **Verified: `no-cache, must-revalidate`** |
 | 13 | Photographer bundle price | Roaming Photobooth and the $130 add-on were removed on 1 December 2026 | **Closed** |
 | 14 | GitHub-to-Namecheap deployment | GitHub Actions FTPS workflow prepared; repository, hosting details and secrets still needed | **Configured; run 46578374701 passed** |

@@ -7,7 +7,7 @@ Help people planning Sydney weddings, corporate events, birthdays, and other cel
 | ID | Requirement | Acceptance criteria |
 | --- | --- | --- |
 | R1 | One Sydney page | Home, services, packages, gallery, process, FAQs, and enquiry are reachable on the same page. Internal navigation uses section links. |
-| R2 | Preserve the catalogue | The three services and all eight priced packages match the client catalogue on names, prices, price units, durations, and inclusions. Backdrops is offered from $450. |
+| R2 | Preserve the catalogue | The three services and all nine priced packages match the client catalogue on names, prices, price units, durations, and inclusions. Backdrops is offered from $450 as the **Backdrop Styling** package. |
 | R3 | Use Sydney branding | The page uses Sydney Photobooth, original styling, approved client photos, and Sydney wording. Business claims and contact details appear only when confirmed for Sydney. |
 | R4 | Support enquiries | A visitor can enquire with or without a package. A package action preselects that package. A valid submission uses the Sydney EmailJS template. |
 | R5 | Make the page usable | The page is readable on phone and desktop, works with a keyboard, and clearly shows form success and failure. |

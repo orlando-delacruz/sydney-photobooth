@@ -1,11 +1,9 @@
 # Sydney Photobooth project specification
 
-**Status:** Local implementation complete and verified, including remediation of the whole-codebase
-review findings and the approved Warm Frame redesign. The scope is now three services (1 December
-2026). Owner approvals are recorded in
-[APPROVALS.md](APPROVALS.md). Deployment is pending the EmailJS template reCAPTCHA secret,
-Namecheap access and the live test. See [Release readiness](RELEASE-READINESS.md) and
-[Deployment](DEPLOYMENT.md).
+**Status:** Live at <https://photoboothsydneyhire.com.au/>. The current scope is three services and
+nine package cards, including **Backdrop Styling from $450**, with the nine client-supplied photos
+(2 December 2026). Owner approvals are recorded in [APPROVALS.md](APPROVALS.md). See
+[Release readiness](RELEASE-READINESS.md) and [Deployment](DEPLOYMENT.md).
 
 Sydney Photobooth is the client's third website. It is a single page where Sydney event customers can
 compare photo booth options, see real event photos, and send an enquiry.

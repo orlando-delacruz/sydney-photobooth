@@ -9,7 +9,8 @@ One-page marketing site for Sydney Photobooth, built as semantic HTML, CSS and b
 ## Current status
 
 - Local build, responsive layout, keyboard behaviour, catalogue, image loading, the Warm Frame redesign and the simulated enquiry flow are complete and verified.
-- The page is **published** at <https://photoboothsydneyhire.com.au/>. Owner approvals are recorded in [docs/APPROVALS.md](docs/APPROVALS.md). The live enquiry test was accepted by EmailJS and reCAPTCHA; inbox/Reply-To confirmation is still pending.
+- The page is **published** at <https://photoboothsydneyhire.com.au/>. Owner approvals are recorded in [docs/APPROVALS.md](docs/APPROVALS.md). The live enquiry test was accepted by EmailJS and reCAPTCHA; inbox delivery and Reply-To were confirmed on 1 December 2026.
+- The catalogue has three services and nine package cards, including **Backdrop Styling from $450**. The site uses the nine photos supplied in `C:\Users\SSD-ORLANDO\Pictures\Sydney`; the old 43-photo gallery was removed.
 - Live sending is enabled in `site/assets/js/emailjs-config.js`. The local preview still writes a blank config and simulates; a public host with incomplete configuration disables the form instead of accepting details.
 - The local preview is generated into `preview/` with noindex metadata and a disallow-all robots file. The production page in `site/` stays indexable.
 - Read [docs/RELEASE-READINESS.md](docs/RELEASE-READINESS.md) before any deployment.
