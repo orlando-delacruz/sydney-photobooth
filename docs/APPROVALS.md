@@ -72,3 +72,7 @@ These were setup inputs, not new approvals, and are now complete:
 ## Sydney local SEO coverage (3 December 2026)
 
 The owner approved inviting enquiries from Blacktown and elsewhere in Sydney. Confirm availability and any travel fee for each venue in the quote. Keep this wording consistent in the homepage copy and search metadata.
+
+## Google review link (3 December 2026)
+
+The owner approved a footer link labelled “Leave a review on Google” using the official Photobooth Sydney Hire review form. Ratings and customer quotes are outside this approval.

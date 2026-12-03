@@ -2037,6 +2037,10 @@ p {
   line-height: 1.65;
 }
 
+.footer-brand .button {
+  margin-block-start: 1rem;
+}
+
 .footer-heading {
   position: relative;
   margin: 0 0 1rem;

@@ -343,3 +343,13 @@ test('the Backdrops service is offered on its card, in the footer and in the for
   const footer = html.slice(html.indexOf('<footer'))
   assert.doesNotMatch(footer, /href="(?:tel|mailto):/i)
 })
+
+test('the footer review action links directly to the Sydney Google review form in the same tab', () => {
+  const footer = html.slice(html.indexOf('<footer'))
+  const reviewLinks = [...footer.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)]
+    .filter(([, , content]) => /\bLeave a review on Google\b/.test(content))
+  assert.equal(reviewLinks.length, 1)
+  const [, attributes] = reviewLinks[0]
+  assert.match(attributes, /\bhref="https:\/\/g\.page\/r\/CYmiDpE-q2KhEAI\/review"/)
+  assert.doesNotMatch(attributes, /\btarget=/)
+})

@@ -1109,6 +1109,18 @@ await check('the footer has a CTA band, grouped navigation and no overflow at 32
   assert.equal(info.services, 3)
   assert.equal(info.smallTargets, 0)
   assert.ok(info.sw <= info.cw + 1, `footer overflow ${info.sw} > ${info.cw}`)
+
+  const reviewUrl = 'https://g.page/r/CYmiDpE-q2KhEAI/review'
+  const review = page.getByRole('link', { name: 'Leave a review on Google' })
+  assert.ok(await review.isVisible())
+  const reviewBounds = await review.boundingBox()
+  assert.ok(reviewBounds && reviewBounds.height >= 44)
+  await page.locator('.brand--footer').focus()
+  await page.keyboard.press('Tab')
+  assert.ok(await review.evaluate((link) => link.matches(':focus-visible')))
+  await page.route(reviewUrl, (route) => route.fulfill({ body: 'Google review destination' }), { times: 1 })
+  await review.press('Enter')
+  await page.waitForURL(reviewUrl)
 })
 
 await check('the mobile navigation remains usable with JavaScript disabled', async () => {
