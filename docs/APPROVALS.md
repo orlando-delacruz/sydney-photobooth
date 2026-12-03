@@ -68,3 +68,7 @@ These were setup inputs, not new approvals, and are now complete:
 - The Roaming Photobooth was removed on 1 December 2026; do not reintroduce it or photographer offers without new approval.
 - Do not put the inbox password, EmailJS private key or reCAPTCHA secret in the repository or website.
 - The local preview remains loopback-only and noindex.
+
+## Sydney local SEO coverage (3 December 2026)
+
+The owner approved inviting enquiries from Blacktown and elsewhere in Sydney. Confirm availability and any travel fee for each venue in the quote. Keep this wording consistent in the homepage copy and search metadata.

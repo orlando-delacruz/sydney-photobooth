@@ -29,6 +29,13 @@ function assertWellFormedXml(xml) {
   assert.deepEqual(stack, [], 'unclosed XML tags')
 }
 
+test('the search title describes the Sydney booth, 360 and backdrop services', () => {
+  const title = /<title>([^<]+)<\/title>/.exec(html)?.[1]
+  assert.ok(title, 'search title is missing')
+  assert.match(title, /Sydney.*photo booth hire/i)
+  assert.match(title, /360.*backdrops/i)
+})
+
 test('the meta description fits a typical search snippet', () => {
   const match = html.match(/<meta\s+name="description"\s+content="([^"]*)"/)
   assert.ok(match, 'meta description is missing')
@@ -38,6 +45,7 @@ test('the meta description fits a typical search snippet', () => {
     `description length is ${description.length}`
   )
   assert.match(description, /Sydney/i)
+  assert.match(description, /Blacktown/i)
   assert.match(description, /photo booth/i)
   assert.match(description, /360/i)
   assert.match(description, /backdrop/i)
@@ -74,6 +82,20 @@ test('structured data describes the local business and all three services', () =
   for (const question of faq.mainEntity) {
     assert.ok(faqSection.includes(question.name), `visible FAQ is missing: ${question.name}`)
   }
+})
+
+test('the travel FAQ gives Blacktown and Sydney visitors the same quote guidance in visible and structured content', () => {
+  const question = /<summary>([^<]*Blacktown[^<]*)<\/summary>\s*<div class="faq-answer">\s*<p>([^<]+)<\/p>/i.exec(html)
+  assert.ok(question, 'visible Blacktown travel FAQ is missing')
+  const [, heading, answer] = question
+  const visibleAnswer = answer.replace(/\s+/g, ' ').trim()
+  assert.match(heading, /Sydney/i)
+  assert.match(visibleAnswer, /venue or suburb/i)
+  assert.match(visibleAnswer, /confirm availability and any travel fee/i)
+
+  const faq = graph().find((node) => node['@type'] === 'FAQPage')
+  const entry = faq.mainEntity.find((item) => item.name === heading)
+  assert.equal(entry?.acceptedAnswer.text, visibleAnswer)
 })
 
 test('the sitemap is well-formed and exposes a lastmod without ignored hints', () => {

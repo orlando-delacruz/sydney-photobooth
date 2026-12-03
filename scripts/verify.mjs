@@ -199,7 +199,7 @@ await check('the page loads without console errors or failed local requests', as
 
 await check('the preview has the Sydney title, description, canonical and noindex metadata', async () => {
   await open(page)
-  assert.equal(await page.title(), 'Sydney Photobooth Hire | Photo Booth, 360 & Prints')
+  assert.equal(await page.title(), 'Sydney Photo Booth Hire | 360 Booths & Backdrops')
   const description = await page.getAttribute('meta[name="description"]', 'content')
   assert.match(description, /Sydney/)
   assert.equal(

@@ -20,3 +20,14 @@ See [../RELEASE-READINESS.md](../RELEASE-READINESS.md) and
 
 Use the [product specification](../REQUIREMENTS.md) as the acceptance checklist and the [verification plan](../VERIFICATION.md) to record outcomes. Keep all edits in the Sydney project. Bring unresolved business details to the owner when they affect copy, fees, coverage, privacy, or release.
 
+## Sydney local SEO (`sydney-local-seo`)
+
+Help people planning events in Blacktown and across Sydney find the existing one-page site, compare the three approved services and ask for a quote.
+
+| Phase | Work | Exit check |
+| --- | --- | --- |
+| 1. Baseline | Check the live homepage, redirects, crawling rules and sitemap. In Search Console, check indexing and record homepage impressions and clicks for Sydney and Blacktown queries when data is available. | Record the public checks and any Google account access gap. |
+| 2. Local relevance | Update the homepage search description and existing travel FAQ. Match the FAQ in the search engine data. Keep the venue-based quote process and use the approved coverage wording. | The public copy and search engine data agree. The catalogue, form and one-page structure still work. |
+| 3. Local visibility and measurement | Check for an existing Google Business Profile with the owner. Use verified business details and approved service areas. Review search clicks and genuine enquiries before expanding content with client-approved event examples or venue details. | Record the available baseline and any profile or content dependencies. Use it to decide what to improve next. |
+| 4. Release | Run local tests and the live enquiry configuration check. Release through the existing GitHub Actions workflow. Verify the live page, sitemap and enquiry form, then request Google to read the updated page when property access is available. | Record the deployment run, live checks and Search Console outcome in [verification results](../VERIFICATION-RESULTS.md). |
+
