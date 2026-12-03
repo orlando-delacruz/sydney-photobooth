@@ -7,126 +7,99 @@ Written by `/save`, read by `/load`. Only the text between the markers changes.
 
 ## 1. Session Metadata
 
-- **Saved at:** 2026-11-29 10:51 +08:00
-- **Repository:** None. `C:\Users\SSD-ORLANDO\Documents\Project\sydney-photobooth` is not a Git repository; read-only Git commands return `fatal: not a git repository`.
-- **Branch / HEAD:** Not applicable.
+- **Saved at:** 2026-12-03 09:19 +08:00
+- **Repository:** `https://github.com/orlando-delacruz/sydney-photobooth` (public).
+- **Branch / HEAD:** `main` / `ce5628f` (equal to `origin/main`).
 - **Tool and model:** OpenCode; DeepSeek V4.1 Flash 1017 (`deepseek-v4.1-flash`).
-- **Objective:** Redesign the single-page Sydney Photobooth site as a modern, premium experience while preserving the approved light-cobalt theme, catalogue, nine packages, form/EmailJS behaviour, preview protection and all content claims.
-- **Phase:** Redesign, local verification and documentation complete. Production release is blocked pending owner approvals and Sydney service settings.
-- **Context notes:** Earlier conversation was compacted; this snapshot is built from the checkpoint summary plus tools run in the current session. Items taken only from the summary are marked as recorded rather than freshly verified.
+- **Objective:** add the Backdrop Styling package, remove the public AUD wording, replace all event photography with the nine client-supplied images, and deploy the result live.
+- **Phase:** Deployed and verified on 2 December 2026. The site is live with nine package cards and nine gallery photos. Remaining work is monitoring and optional follow-ups, not implementation.
+- **Context notes:** The session started from the `/load` snapshot at `b3127ff` and includes the package, image and deployment work completed afterwards. Older verification records remain historical where marked.
 
 ## 2. Current Project State
 
-- **Verified:** The website, protected preview, 404 page, tests, browser suite and documentation are complete for local review.
-- **Current focus:** Local owner review of the Cobalt Contact Sheet redesign; no implementation work is outstanding.
-- **Preview:** `http://127.0.0.1:4173/` is running from the generated `preview/` directory and is focused in the in-app browser. The preview is `noindex, nofollow, noarchive` with disallow-all robots.
-- **Production tree:** `site/` remains the publishable root but has not been deployed.
-- **Design system:** Cobalt Contact Sheet, documented in `DESIGN.md`; product truth and boundaries in `PRODUCT.md`.
-- **Key modules:** Static HTML/CSS/JS only; no framework or dependency changes. Form logic remains in `site/assets/js/enquiry.js` and `enquiry-core.js`; the new `site/assets/js/site.js` only enhances the mobile disclosure.
+- **Live site:** `https://photoboothsydneyhire.com.au/` over HTTPS; `/index.html` and `https://www` redirect to the apex. `http://www` still takes two hops at the host level.
+- **Catalogue:** three services (Premium Photobooth, 360 Video Booth, Backdrops) and nine package cards. The ninth is **Backdrop Styling**, From $450, no duration.
+- **Photography:** the gallery uses the nine files supplied in `C:\Users\SSD-ORLANDO\Pictures\Sydney`. The old 43-photo gallery, old hero/service photos and ribbon stickers are removed. The logo, favicon and approved 360 service photo remain as documented exceptions.
+- **Public currency copy:** the “$” symbol remains and the public “Australian dollars” / “AUD” sentences are removed. Structured data keeps `priceCurrency: AUD`.
+- **Live form:** `site/assets/js/emailjs-config.js` has the public Sydney IDs and `liveSending: true`; reCAPTCHA v2 renders. The Backdrop Styling card pre-selects `Backdrops` + `Backdrop Styling` in the live form.
+- **Hosting:** Namecheap shared cPanel, document root `public_html`, dedicated FTP account, GitHub Actions FTPS deployment.
+- **DNS/TLS:** `@` A record `162.0.235.4`; `www` CNAME to the apex. MX/email forwarding unchanged. Standard SSL covers apex and `www`.
+- **Server config:** root `.htaccess` enforces HTTPS, apex canonical, security headers and JavaScript revalidation. It is applied manually and is outside the `site/` upload.
+- **Repository:** clean apart from this uncommitted snapshot.
 
 ## 3. Important Decisions
 
-- Direction A, **Cobalt Contact Sheet**, was approved by the user with “Approve. Build now.”
-- Preserve the existing light cobalt/ink palette, Barlow typography, three services, nine catalogue packages and all enquiry/EmailJS fail-closed behaviour.
-- No new dependencies or framework changes.
-- Remove eyebrow/kicker labels and decorative section numbers; retain numbers only for the ordered process and contact-sheet captions.
-- Use a deep-ink gallery wall with white photo-paper frames and visible captions.
-- Use one native `<details>` mobile disclosure, progressively enhanced by `site.js`, with a usable no-JS fallback.
-- Add 960 px service and gallery image variants; keep 400/640 px mobile variants.
-- Add a matching `site/404.html` for the production tree.
-- Keep all photos preview-only pending written approval; make no new business claims.
-- Document the system in `PRODUCT.md` and `DESIGN.md`; keep `docs/FRONTEND.md` as the implementation description.
-- Production release remains unauthorised.
+- Backdrops is both a service and a **Backdrop Styling** package: **From $450**, no duration, with custom theme/colour palette, balloon garlands and arches, personalised names/numbers/signage, and delivery/setup/pack-down.
+- The booth and 360 packages are unchanged. No photographer, roaming or photo-service offer is public; the booth’s own photo features stay because they define the product.
+- Public prices use “$” without an explicit currency sentence. JSON-LD keeps `priceCurrency: AUD` because the business is priced in Australian dollars.
+- Every event photo must come from the supplied Sydney folder. The client’s 2 December instruction supersedes the previous 43-photo approval.
+- The logo and favicon are brand assets, not event photography, and stay because the folder has no replacement. The approved 360 service photo stays because the folder has no 360 booth photo.
+- New image filenames are used so stale cached images cannot survive the replacement. A deployment cleanup step deletes the retired files from the live document root.
+- Deploy via GitHub Actions to Namecheap FTPS; upload `site/` only. The root `.htaccess` must not be deleted by cleanup.
+- No new dependencies were added. The image build uses the existing local `sharp` package.
 
 ## 4. Completed Work
 
-Files changed or created this session (per conversation record):
-
-- `site/index.html` — redesigned markup, mobile disclosure, SVG sprite, gallery and package structure.
-- `site/assets/css/styles.css` — tokens, typography, hero, event band, service rows, package rate card, ink gallery, process, FAQ, enquiry, footer, error page and responsive rules.
-- `site/assets/js/site.js` — new progressive mobile-nav disclosure.
-- `site/404.html` — new matching not-found page.
-- `scripts/verify.mjs` — browser suite expanded to 36 checks, including typography/CTA metrics, mobile menu with and without JS, gallery screenshots, 304 px widget containment and an initial-payload budget.
-- `tests/content.test.js` — assertions updated for the redesign, including rejection of eyebrow/group-number markup.
-- `README.md` — structure, redesign, test counts and `site.js`/`PRODUCT.md`/`DESIGN.md` notes.
-- `docs/FRONTEND.md` — rewritten for Cobalt Contact Sheet.
-- `docs/VERIFICATION-RESULTS.md` — counts updated to 44 Node / 36 browser, Lighthouse 13.6.0, redesign evidence, performance note, 404 and laptop screenshots.
-- `docs/RELEASE-READINESS.md` — status, 36/36 evidence, design links.
-- `docs/CONTENT-CHECKLIST.md` — 960 px variants, payload note and a statement that new UI labels add no claims.
-- `docs/README.md`, `docs/VERIFICATION.md`, `docs/implementation/README.md` — status and visual-system references updated.
-- `PRODUCT.md` — new product context and boundaries.
-- `DESIGN.md` — new design-system documentation.
-- `docs/verification/screenshots/` — current desktop, mobile, laptop, full-page, menu, 404 and form-state screenshots.
-- `docs/verification/lighthouse.json` and `lighthouse.html` — Lighthouse 13.6.0 report.
-- `docs/verification/browser-results.json` — current 36/36 run.
-
-Cleanup performed: temporary root redesign screenshots and temporary helper files removed; Chromium `debug.log` deleted; UTF-8 BOMs stripped from `README.md`, `docs/RELEASE-READINESS.md` and `docs/VERIFICATION-RESULTS.md`.
-
-**Verified:** The preview was rebuilt after the final source changes, the 404 page loads at 390 px with no horizontal overflow, and every screenshot referenced in `docs/VERIFICATION-RESULTS.md` exists (no missing or unlisted files).
+- Added the **Backdrop Styling** package card, form option, `PACKAGES` validation entry and package/service matching.
+- Removed the public “Australian dollars” / “AUD” sentences from the packages intro, package footnote, FAQ and JSON-LD FAQ.
+- Rewrote `scripts/build-images.mjs` to source only `C:/Users/SSD-ORLANDO/Pictures/Sydney` and to read the nine gallery entries from `scripts/gallery.json`.
+- Generated nine gallery photos (480/960), three hero sets, three service sets and a new 1200×630 OG image. Removed 100 old image paths from `site/`.
+- Updated the gallery to nine tiles with no “View more” control, hid the toggle in `site/assets/js/site.js`, and refreshed gallery/hero/OG alt text.
+- Removed the package ribbon images and kept the text badges; added the “Styling” badge.
+- Updated Node, browser and SEO tests for nine packages, nine photos and the new currency copy.
+- Updated `README.md`, `PRODUCT.md`, `DESIGN.md`, `docs/APPROVALS.md`, `docs/CONTENT-CHECKLIST.md`, `docs/FRONTEND.md`, `docs/REQUIREMENTS.md`, `docs/VERIFICATION.md`, `docs/RELEASE-READINESS.md` and `docs/VERIFICATION-RESULTS.md`.
+- Added `deploy/obsolete-images.txt` and a GitHub Actions cleanup step that removes the retired image paths after the FTPS upload.
+- Set `site/sitemap.xml` `lastmod` to `2026-12-02`.
+- Committed and pushed `fe8b539` (package, images, tests, docs), `6c45f21` (deployment record) and `ce5628f` (image build reads `gallery.json`).
+- Deployed with GitHub Actions run `46807688866`; the upload and cleanup steps passed.
+- Live checks confirmed nine package rows, nine gallery tiles, Backdrop Styling form prefill, no AUD wording, all 100 retired image URLs returning 404, new images returning 200, and the updated sitemap.
+- Earlier work retained: live EmailJS/reCAPTCHA, confirmed inbox/Reply-To, SEO remediation, Search Console verification and the review records.
 
 ## 5. Git Working Tree
 
-- **Staged:** Not applicable — no Git repository.
-- **Unstaged:** Not applicable — no Git repository.
-- **Untracked:** Not applicable — no Git repository.
-- **Deleted or renamed:** No Git tracking available. Conversation record: temporary screenshots, temp helper files and `debug.log` were deleted; no project source file is known to be deleted.
-- **Unfinished work in the tree:** None functional. All described changes are saved on disk.
-- **Classification:** Because version control is absent, staged/unstaged/untracked status and this-session versus pre-existing provenance cannot be verified from Git. The file list in section 4 is this-session per the conversation record; older project files are pre-existing.
+- **Staged:** none.
+- **Unstaged:** `workflow/save-session.md` only — this snapshot. It was already modified by an earlier `/save`; `/save` keeps it uncommitted.
+- **Untracked:** none.
+- **Deleted or renamed:** the old gallery, hero, service, ribbon and OG images were deleted and committed in `fe8b539`.
+- **Branch:** `main`, tracking `origin/main`; HEAD `ce5628f`.
+- **Unfinished work in the tree:** none apart from this snapshot.
 
 ## 6. Pending Tasks
 
-Production release remains blocked by:
-
-- Written production approval.
-- Namecheap hosting product, document root, access and SSL confirmation; stop if the plan is WordPress-only.
-- Dedicated Sydney EmailJS service, template, public key and reCAPTCHA v2 keys.
-- Confirmed ownership and address of the Sydney enquiry inbox.
-- Written approval for all 12 event photos and the privacy notice.
-- Confirmation of public liability, travel, 360-rate, setup and popularity claims.
-- HTTPS/canonical setup, DNS/MX changes and file backups.
-- One labelled live test enquiry after approval.
-
-No open local bugs are known. Optional local work: rerun the Auckland-timezone suite and the full browser suite after any further source edit, and rerun Lighthouse if the homepage changes.
+- The 360 service card still uses its previously approved 360 photo because the new folder has no 360 booth image. Replace it when the client supplies one.
+- Written model-release permission for the identifiable guests in the group and couple photos is not separately recorded; the client supplied the folder and instructed its use on 2 December 2026.
+- Optional: Firefox/Safari cross-browser checks.
+- Optional: monitor Search Console indexing after the content change.
+- Optional: the one-hop `http://www` redirect requires a host-level LiteSpeed change; cPanel reports Force HTTPS Off.
+- No open code bugs are known. `workflow/save-session.md` stays uncommitted by design.
 
 ## 7. Verification State
 
-**Verified in this session:**
-
-- `node --test tests/*.test.js` — **44/44 passed**, 0 failed (latest run 2026-11-29 local).
-- `node scripts/verify.mjs` — **36/36 passed**, 0 failed; `docs/verification/browser-results.json` records `ranAt` 2026-11-29T02:47:35.977Z, Chromium 153.0.8010.12 (Playwright), total 36, passed 36.
-- Protected preview responded HTTP 200 at `http://127.0.0.1:4173/`; title is “Sydney Photobooth Hire | Photo Booth, 360 & Prints”; H1 is “Sydney celebrations, in the frame.”
-- Lighthouse 13.6.0 on the production build — **Accessibility 100, Best Practices 100, SEO 100**, 0 contrast failures. Report in `docs/verification/lighthouse.json` / `lighthouse.html`.
-- Browser suite covers 320/390/768/1024/1440 px layouts, 200% text, no-JS and JS mobile menu, 304 px widget containment, keyboard/focus behaviour, all package prefills, form validation, and success/reject/timeout/network/duplicate-submit simulations.
-- Initial 390 px payload measured about 368 KB across 16 requests; automated budget is 450 KB / 28 requests.
-- Responsive/readability metrics: body 17 px, inclusion text 14 px, functional labels at least 12 px, primary CTA 54 px.
-
-**Recorded from the compacted context, not rerun after the final documentation-only edits:**
-
-- `TZ=Pacific/Auckland node --test tests/enquiry-core.test.js` — **22/22 passed**.
-- Impeccable detector warnings remaining: heuristic `cramped-padding` on full-bleed shell sections/event band/step borders/FAQ list, and advisory em-dash usage from client copy. No functional undersized-text warnings.
-
-**Not performed:**
-
-- Real EmailJS delivery and live reCAPTCHA.
-- Public-host deployment, HTTPS, canonical live check or DNS/MX changes.
-- Firefox/Safari cross-browser testing.
-- Lighthouse performance scoring on the local HTTP server.
-- Manual screen-reader testing.
-- Re-run of the Auckland suite after the last doc-only edit (no functional files changed).
+- **Node:** 63/63 passed on 2 December 2026.
+- **Auckland:** 24/24 passed on 2 December 2026.
+- **Browser:** 54/54 passed on 2 December 2026; evidence in `docs/verification/browser-results.json` and `docs/verification/screenshots/`.
+- **Lighthouse 13.6.0:** Accessibility 100, Best Practices 100, SEO 100 on the production build.
+- **Deployment:** GitHub Actions run `46807688866` succeeded, including the retired-image cleanup.
+- **Live HTTPS:** apex `200`; `/index.html` `301` to apex; `https://www` `301` to apex; `http://www` remains two hops.
+- **Live catalogue:** nine package rows; Backdrop Styling text and form prefill verified.
+- **Live images:** new hero, gallery, service and OG images return 200; all 100 retired image URLs return 404.
+- **Live copy:** no “Australian dollars” or “Prices are in AUD” text; `priceCurrency: AUD` remains in JSON-LD.
+- **Sitemap:** `lastmod` `2026-12-02`.
+- **Cache:** `assets/js/emailjs-config.js` returns `no-cache, must-revalidate`.
+- **Not performed:** EmailJS dashboard history check, Firefox/Safari checks, Search Console reindex request.
 
 ## 8. Next Session Instructions
 
-1. Read `PRODUCT.md`, `DESIGN.md` and `docs/RELEASE-READINESS.md` before changing anything.
-2. Review the preview at `http://127.0.0.1:4173/`. If it is down, run `node scripts/build-preview.mjs`, then `python -m http.server 4173 --bind 127.0.0.1 --directory preview`.
-3. Do not publish, deploy, change DNS/email settings, add business claims, or reuse photos without the approvals listed in section 6.
-4. Treat the catalogue, package names, prices, form field contract and fail-closed EmailJS behaviour as fixed unless the owner supplies approved changes.
-5. When Sydney EmailJS settings arrive, update only `site/assets/js/emailjs-config.js`, test one labelled enquiry with explicit approval, then update tests and verification records.
-6. After any source change, rerun `node --test tests/*.test.js`, `TZ=Pacific/Auckland node --test tests/enquiry-core.test.js`, `node scripts/verify.mjs` and, for homepage changes, Lighthouse on a separate production build.
-7. Keep preview output noindex; never publish the generated `preview/` directory.
+1. Read `docs/RELEASE-READINESS.md`, `docs/VERIFICATION-RESULTS.md`, `docs/CONTENT-CHECKLIST.md` and `docs/APPROVALS.md` before changing anything.
+2. If the client supplies a 360 booth photo, add it to `C:/Users/SSD-ORLANDO/Pictures/Sydney`, update the `service-360` slot in `scripts/build-images.mjs`, rebuild images, update alt text/docs, run the suites and deploy.
+3. Do not reintroduce the old 43-photo gallery, ribbon stickers, AUD wording or photographer offers without new approval.
+4. Keep the root `.htaccess`, logo and favicon in place. The deployment cleanup reads `deploy/obsolete-images.txt`; keep it scoped to retired files only.
+5. Do not change MX, email forwarding or the `www`/apex DNS records without approval.
+6. After any deploy, check the live package card, form prefill, image URLs and sitemap, then record the run ID.
 
 ## 9. Execution Recommendation
 
-- **Mode:** Approval follow-up and local review; no further implementation until owner inputs arrive.
+- **Mode:** monitoring and small maintenance follow-ups; not a redesign or implementation phase.
 - **Model:** DeepSeek V4.1 Flash.
-- **Effort:** Low now; medium when hosting, EmailJS and content approvals are supplied.
+- **Effort:** low.
 <!-- SESSION_SNAPSHOT_END -->
