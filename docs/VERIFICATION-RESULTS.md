@@ -184,3 +184,11 @@ The regenerated evidence is in `docs/verification/browser-results.json`,
   nine gallery tiles, Backdrop Styling form prefill, no AUD wording, all 100 retired image URLs return
   404, new photos return 200, sitemap `lastmod` `2026-12-02`.
 - Deployment and live smoke checks are recorded in [RELEASE-READINESS.md](RELEASE-READINESS.md).
+
+## Sydney local SEO (`sydney-local-seo`) — 3 December 2026
+
+- The homepage invites enquiries from Blacktown and elsewhere in Sydney. The travel FAQ and its structured data use the same venue-based quote wording. The search title names all three services. The homepage remains the sole sitemap entry, with `lastmod` set to `2026-12-03`.
+- Local checks: Node 65/65, Auckland time-zone suite 24/24, Chromium preview 54/54 and the live enquiry configuration check passed. Chromium ran from the existing local executable after the Playwright browser revision mismatch. Email delivery was simulated in the preview.
+- Namecheap production deployment [run 47013682688](https://github.com/orlando-delacruz/sydney-photobooth/actions/runs/47013682688) passed for `dc98953`, including the enquiry configuration check, upload and retired-image cleanup.
+- Live confirmation: the homepage, `robots.txt` and sitemap returned HTTP 200 and matched the release files. The `www` and `/index.html` URLs returned HTTP 301 to the homepage. The Blacktown FAQ opened, the Backdrop Styling button selected the correct service and package, and reCAPTCHA rendered. No live test enquiry was sent for this release.
+- Both available Google accounts lacked access to the Sydney Search Console property. Current indexing, impressions, clicks and the recrawl request require access to that property. Google Business Profile management access for Sydney was also unavailable. Review the profile with the owner before changing service areas and use the collected search and enquiry data to guide later improvements.
